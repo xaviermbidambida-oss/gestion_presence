@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="conge.css">
+    <title>Demande de Congé - CAMTEL</title>
+    <script src="con.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>CAMTEL - Demande de Congé</h1>
+
+        <!-- Formulaire d'authentification -->
+        <div id="auth-form">
+            <h2>Authentification</h2>
+            <form id="loginForm" onsubmit="return authenticate(event)">
+                <label for="username">Nom d'utilisateur :</label>
+                <input type="text" id="username" name="username" required>
+                <label for="password">Mot de passe :</label>
+                <input type="password" id="password" name="password" required>
+                <button type="submit">Se connecter</button>
+            </form>
+            <div id="auth-message"></div>
+        </div>
+
+        <!-- Formulaire de demande de congé -->
+        <div id="leave-request-form" style="display: none;">
+            <h2>Demander un congé</h2>
+            <select id="conge-type" onchange="showRequestForm()">
+                <option value="">Sélectionnez le type de congé</option>
+                <option value="paye">Congé Payé</option>
+                <option value="maladie">Congé Maladie</option>
+                <option value="sans-solde">Congé Sans Solde</option>
+                <option value="exceptionnel">Congé Exceptionnel</option>
+            </select>
+
+            <div id="request-specific-form" style="display: none;">
+                <h3 id="request-title"></h3>
+                <form id="leaveForm" method="post" action="conge.php">
+                    <label for="id_employe">ID Employé :</label>
+                    <input type="text" id="id_employe" name="id_employe" required>
+                    <label for="nom">Nom :</label>
+                    <input type="text" id="nom" name="nom" required>
+                    <label for="prenom">Prénom :</label>
+                    <input type="text" id="prenom" name="prenom" required>
+                    <label for="telephone">Téléphone :</label>
+                    <input type="text" id="telephone" name="telephone" required>
+                    <label for="departement">Département :</label>
+                    <input type="text" id="departement" name="departement" required>
+                    <label for="poste">Poste :</label>
+                    <input type="text" id="poste" name="poste" required>
+                    <label for="date_debut">Date de début :</label>
+                    <input type="date" id="date_debut" name="date_debut" required>
+                    <label for="date_fin">Date de fin :</label>
+                    <input type="date" id="date_fin" name="date_fin" required>
+                    <label for="raison">Raison :</label>
+                    <textarea id="raison" name="raison" required></textarea>
+                    <input type="hidden" id="username_hidden" name="username_hidden">
+                    <button type="submit">Soumettre la demande de congé</button>
+                </form>
+                <div id="request-message"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

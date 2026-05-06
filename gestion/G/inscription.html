@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Page d'inscription</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f4f7fa; /* Couleur de fond douce */
+            font-family: 'Arial', sans-serif;
+        }
+
+        header {
+            background-color: #007bff; /* Bleu Bootstrap */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        .container {
+            margin-top: 40px;
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 20px; /* Espacement entre les champs du formulaire */
+        }
+
+        .form-control {
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 2px 8px rgba(0, 123, 255, 0.5); /* Ombre bleue au focus */
+            border-color: #007bff;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #004085;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            border-color: #4e555b;
+        }
+
+        .btn:not(:last-child) {
+            margin-bottom: 15px; /* Espacement entre les boutons */
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a:hover {
+            color: #0056b3;
+        }
+
+        .form-section {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Inscription</h1>
+</header>
+
+<section class="container form-section">
+    <form action="inscription.php" method="POST">
+        <div class="form-group">
+            <label for="matricule">Matricule :</label>
+            <input type="text" id="matricule" name="matricule" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="prenom">Prénom :</label>
+            <input type="text" id="prenom" name="prenom" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="mot_de_passe">Mot de passe :</label>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="statut">Statut :</label>
+            <select id="statut" name="statut" class="form-control" required>
+                <option value="Employe">Employé</option>
+                <option value="Admin">Administrateur</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="service">Service :</label>
+            <input type="text" id="service" name="service" class="form-control">
+        </div>
+
+        <!-- Boutons avec plus d'espacement -->
+        <input type="submit" value="S'inscrire" class="btn btn-primary">
+        <a href="connexion.html">Avez-vous déjà un compte ? Se connecter</a>
+    </form>
+
+    <button onclick="window.location.href='index.html'" class="btn btn-secondary">Retour</button>
+</section>
+
+<footer>
+    <p>&copy; 2025 Votre Plateforme</p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

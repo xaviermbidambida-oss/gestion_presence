@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Gestion de Présence - CAMTEL</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="sss.css"> <!-- Garder votre feuille de style CSS si nécessaire -->
+    <style>
+        body {
+            background-color: #eef2f3;
+            background-image: url('background-image.jpg'); /* Vous pouvez remplacer par l'URL de votre choix */
+            background-size: cover;
+            background-attachment: fixed;
+            color: #333;
+        }
+        .header, .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .carousel-inner img {
+            width: 100%;
+            height: 400px; /* Ajuster la hauteur comme souhaité */
+            object-fit: cover;
+        }
+        .card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 30px;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .btn-custom {
+            background-color: #007bff;
+            color: white;
+            border: none;
+        }
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="header">
+            <h1>Gestion des Congés - CAMTEL</h1>
+        </div>
+
+        <div id="carouselExampleCaptions" class="carousel slide mb-5" data-bs-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"></li>
+                <li data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"></li>
+                <li data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"></li>
+                <li data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3"></li>
+                <li data-bs-target="#carouselExampleCaptions" data-bs-slide-to="4"></li>
+                <li data-bs-target="#carouselExampleCaptions" data-bs-slide-to="5"></li>
+                <li data-bs-target="#carouselExampleCaptions" data-bs-slide-to="6"></li>
+                <li data-bs-target="#carouselExampleCaptions" data-bs-slide-to="7"></li>
+            </ol>
+            <div class="carousel-inner">
+                <?php
+                $images = [
+                    'image1.jpg', 'image2.jpg', 'image3.jpg', 'image4.jpg', 
+                    'image5.jpg', 'image6.jpg', 'image7.jpg', 'image8.jpg'
+                ];
+                
+                foreach ($images as $index => $image) {
+                    $activeClass = $index === 0 ? 'active' : ''; // Activer le premier diapo
+                    echo '<div class="carousel-item ' . $activeClass . '">';
+                    echo '<img src="' . $image . '" alt="Image ' . htmlspecialchars($image) . '" class="d-block w-100">';
+                    echo '<div class="carousel-caption d-none d-md-block">';
+                    echo '<h5>' . htmlspecialchars($image) . '</h5>'; // Modifier pour vos légendes
+                    echo '</div>';
+                    echo '</div>';
+                }
+                ?>
+            </div>
+            <a class="carousel-control-prev" href="#carouselExampleCaptions" role="button" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Précédent</span>
+            </a>
+            <a class="carousel-control-next" href="#carouselExampleCaptions" role="button" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Suivant</span>
+            </a>
+        </div>
+
+        <div class="text-center mb-4">
+            <div class="btn-group" role="group" aria-label="Solde de Congés">
+                <button type="button" class="btn btn-primary btn-custom" onclick="showLeaveBalance('payés')">Solde Congés Payés</button>
+                <button type="button" class="btn btn-primary btn-custom" onclick="showLeaveBalance('maladie')">Solde Congés Maladies</button>
+            </div>
+            <div id="leaveBalance" class="mt-3"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h3>Demande de Congé</h3>
+                <form id="leaveRequestForm" onsubmit="submitRequest(event)">
+                    <div class="form-group">
+                        <label for="leaveDays">Nombre de jours de congé :</label>
+                        <input type="number" class="form-control" id="leaveDays" required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-custom">Soumettre la demande</button>
+                </form>
+                <div id="requestMessage" class="mt-2"></div>
+                <div id="countdown" class="mt-3"></div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3>Solde des Congés</h3>
+                <table class="table table-striped" id="leaveTable">
+                    <thead>
+                        <tr>
+                            <th>Type de Congé</th>
+                            <th>Solde</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Congés Payés</td>
+                            <td id="paidLeave">25</td>
+                        </tr>
+                        <tr>
+                            <td>Congés Maladie</td>
+                            <td id="sickLeave">15</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Merci de votre visite ! 🌟</p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.3/js/bootstrap.min.js"></script>
+    <script>
+        function showLeaveBalance(type) {
+            // Exemple de code pour afficher le solde des congés
+            let balance = type === 'payés' ? document.getElementById('paidLeave').innerText : document.getElementById('sickLeave').innerText;
+            document.getElementById('leaveBalance').innerText = `Votre solde de congés ${type} est de ${balance} jours.`;
+        }
+
+        function submitRequest(event) {
+            event.preventDefault();
+            // Exemple de code pour soumettre une demande de congé
+            let days = document.getElementById('leaveDays').value;
+            document.getElementById('requestMessage').innerText = `Vous avez demandé ${days} jours de congé.`;
+        }
+
+        //Exemple de code pour le compte à rebours (à adapter à vos besoins):
+        let countDownDate = new Date("Jan 5, 2024 15:37:25").getTime(); // Remplacez par la date voulue
+
+        let x = setInterval(function() {
+            let now = new Date().getTime();
+            let distance = countDownDate - now;
+
+            let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("countdown").style.display = "block";
+            document.getElementById("countdown").innerHTML = `Temps restant: ${days} jours`;
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "Expiré!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

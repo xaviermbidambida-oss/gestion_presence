@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda CAMTEL</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #74ebd5, #acb6e5);
+      color: #212529;
+      font-family: 'Arial', sans-serif;
+    }
+    .container {
+      margin-top: 50px;
+    }
+    .header, .footer {
+      background-color: #007bff;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .table-card {
+      background: #ffffff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border-radius: 15px;
+      padding: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .table-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .btn {
+      font-weight: bold;
+      border-radius: 25px;
+    }
+    .btn-primary {
+      background-color: #0056b3;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #003f7f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Agenda CAMTEL 📅</h1>
+      <a href="SAtableau.html" class="btn btn-light">Retour</a>
+    </div>
+
+    <div class="table-card mt-4">
+      <h2 class="text-center">Emploi du temps</h2>
+      <table class="table table-bordered text-center">
+        <thead class="thead-dark">
+          <tr>
+            <th>Heure</th>
+            <th>Activité</th>
+            <th>Responsable</th>
+            <th>Lieu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>09:00</td>
+            <td>Réunion</td>
+            <td>Paul</td>
+            <td>Salle A</td>
+          </tr>
+          <tr>
+            <td>11:00</td>
+            <td>Formation</td>
+            <td>Lucie</td>
+            <td>Salle B</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card mt-4">
+      <h2 class="text-center">Menu du jour</h2>
+      <table class="table table-striped">
+        <thead class="thead-light">
+          <tr>
+            <th>Heure</th>
+            <th>Plat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12:00</td>
+            <td>Salade César</td>
+          </tr>
+          <tr>
+            <td>13:00</td>
+            <td>Poulet rôti</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer mt-4">
+      <p>Merci de votre visite ! 🌟</p>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <title>Comptes Bloqués</title>
+    <style>
+        body {
+            background-color: #eef2f3;
+            background-image: url('background-image.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #333;
+            font-family: 'Arial', sans-serif;
+        }
+        .dashboard {
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+        h2 {
+            color: #007bff;
+            text-align: center;
+            font-weight: bold;
+        }
+        .btn-warning {
+            background-color: #ffc107;
+            color: white;
+            transition: 0.3s;
+        }
+        .btn-warning:hover {
+            background-color: #e0a800;
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        table {
+            margin-top: 20px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        thead {
+            background-color: #007bff;
+            color: white;
+        }
+        tbody tr:hover {
+            background-color: rgba(0, 123, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <a href="SAtableau.html" class="btn btn-secondary mb-3"><i class="fas fa-arrow-left"></i> Retour</a>
+        <div class="dashboard">
+            <h2>Comptes Bloqués</h2>
+            <table class="table table-hover table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th>Matricule</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Email</th>
+                        <th>Débloquer</th>
+                    </tr>
+                </thead>
+                <tbody id="blocked-accounts">
+                    <!-- Les comptes bloqués seront insérés ici par le script -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            fetch('get_blocked_accounts.php')
+            .then(response => response.json())
+            .then(data => {
+                const tbody = document.getElementById('blocked-accounts');
+                data.forEach(account => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${account.matricule}</td>
+                        <td>${account.nom}</td>
+                        <td>${account.prenom}</td>
+                        <td>${account.email}</td>
+                        <td>
+                            <form action="debloquer.php" method="POST">
+                                <input type="hidden" name="matricule" value="${account.matricule}">
+                                <button type="submit" class="btn btn-warning btn-sm"><i class="fas fa-unlock"></i> Débloquer</button>
+                            </form>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            })
+            .catch(error => console.error('Erreur:', error));
+        });
+    </script>
+</body>
+</html>

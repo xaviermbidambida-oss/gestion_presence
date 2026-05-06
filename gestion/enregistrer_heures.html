@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Heures</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #6cb2eb, #007bff);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+    }
+    .form-card {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      padding: 20px;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.2) !important;
+      backdrop-filter: blur(10px);
+    }
+    .card-header {
+      background: linear-gradient(90deg, #007bff, #6cb2eb);
+      border-radius: 15px 15px 0 0;
+      text-align: center;
+    }
+    .btn-primary {
+      border-radius: 25px;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+      transform: scale(1.05);
+    }
+    .form-control {
+      border-radius: 25px;
+      transition: 0.3s;
+      border: 2px solid transparent;
+      background-color: rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .form-control:focus {
+      border-color: #00c3ff;
+      box-shadow: 0 0 15px rgba(0, 195, 255, 0.7);
+      background-color: rgba(255, 255, 255, 0.5);
+      color: #000;
+    }
+    label {
+      font-weight: bold;
+    }
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      color: #f8f9fa;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light mb-4">
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <a class="nav-link text-white" href="2.html"><i class="fas fa-home"></i> Accueil</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" href="contact.php"><i class="fas fa-envelope"></i> Contact</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Gestion des Heures ⏰</h1>
+  <a href="TA.html" class="btn btn-light btn-back mb-3"><i class="fas fa-arrow-left"></i> Retour</a>
+
+  <div class="card form-card">
+    <div class="card-header">
+      <h5 class="mb-0 text-white">Formulaire d'Enregistrement</h5>
+    </div>
+    <form action="enregistrer_heures.php" method="post" class="p-4">
+      <div class="form-group">
+        <label for="matricule"><i class="fas fa-id-badge"></i> Matricule:</label>
+        <input type="text" class="form-control" id="matricule" name="matricule" required autocomplete="off" placeholder="Entrez votre matricule">
+      </div>
+      <div class="form-group">
+        <label for="nom"><i class="fas fa-user"></i> Nom:</label>
+        <input type="text" class="form-control" id="nom" name="nom" required autocomplete="off" placeholder="Entrez votre nom">
+      </div>
+      <div class="form-group">
+        <label for="date"><i class="fas fa-calendar-alt"></i> Date:</label>
+        <input type="date" class="form-control" id="date" name="date" required>
+      </div>
+      <div class="form-group">
+        <label for="heure_debut"><i class="fas fa-clock"></i> Heure de Début:</label>
+        <input type="time" class="form-control" id="heure_debut" name="heure_debut" required>
+      </div>
+      <div class="form-group">
+        <label for="heure_fin"><i class="fas fa-clock"></i> Heure de Fin:</label>
+        <input type="time" class="form-control" id="heure_fin" name="heure_fin" required>
+      </div>
+      <div class="form-group">
+        <label for="duree_pause"><i class="fas fa-coffee"></i> Durée de Pause:</label>
+        <input type="time" class="form-control" id="duree_pause" name="duree_pause" required>
+      </div>
+      <div class="form-group">
+        <label for="duree_deplacement"><i class="fas fa-route"></i> Durée de Déplacement:</label>
+        <input type="time" class="form-control" id="duree_deplacement" name="duree_deplacement" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Soumettre</button>
+    </form>
+  </div>
+
+  <div class="footer">
+    &copy; 2024 Gestion des Heures. Tous droits réservés.
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

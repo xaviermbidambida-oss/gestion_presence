@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demande de Congé</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #74ebd5, #acb6e5);
+      color: #212529;
+      font-family: 'Arial', sans-serif;
+    }
+    .form-card {
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      background: #ffffff;
+      padding: 20px;
+    }
+    .form-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    h1 {
+      color: #343a40;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .btn {
+      font-weight: bold;
+      border-radius: 25px;
+    }
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+    .footer {
+      background: rgba(0, 0, 0, 0.1);
+      border-top: 2px solid #007bff;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <a class="navbar-brand" href="#">Demande de Congé</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a href="SAtableau.html" class="btn btn-primary mx-2">Retour</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Demande de Congé 🏖️</h1>
+  <div class="card form-card">
+    <div class="alert alert-info text-center" role="alert">
+      Veuillez remplir le formulaire ci-dessous pour soumettre votre demande de congé.
+    </div>
+    <form method="POST" action="traitement.php">
+      <div class="form-group">
+        <label for="matricule">Matricule:</label>
+        <input type="text" class="form-control" id="matricule" name="matricule" required>
+      </div>
+      <div class="form-group">
+        <label for="nom">Nom:</label>
+        <input type="text" class="form-control" id="nom" name="nom" required>
+      </div>
+      <div class="form-group">
+        <label for="prenom">Prénom:</label>
+        <input type="text" class="form-control" id="prenom" name="prenom" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Adresse email:</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="type_conge">Type de congé:</label>
+        <select class="form-control" id="type_conge" name="type_conge" required>
+          <option value="conge_paye">Congé payé</option>
+          <option value="conge_maladie">Congé maladie</option>
+          <option value="conge_sans_solde">Congé sans solde</option>
+          <option value="conge_exceptionnel">Congé exceptionnel</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="objet">Objet de la demande:</label>
+        <textarea class="form-control" id="objet" name="objet" rows="3" required></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="date_demande">Date de la demande:</label>
+          <input type="date" class="form-control" id="date_demande" name="date_demande" required>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="date_debut">Date de début:</label>
+          <input type="date" class="form-control" id="date_debut" name="date_debut" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="date_fin">Date de fin:</label>
+        <input type="date" class="form-control" id="date_fin" name="date_fin" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Soumettre</button>
+    </form>
+  </div>
+</div>
+
+<footer class="text-center footer py-3 mt-5">
+  <p class="mb-0">© 2024 - Tous les droits réservés. CAMTEL</p>
+</footer>
+
+</body>
+</html>

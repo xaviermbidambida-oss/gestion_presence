@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste des Points de Vente</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center mt-5">Liste des Points de Vente</h2>
+    <div class="mt-4">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Adresse</th>
+            <th scope="col">Zone</th>
+            <th scope="col">Créé Par</th>
+          </tr>
+        </thead>
+        <tbody id="pdvTableBody">
+          <!-- Les lignes des points de vente seront ajoutées ici par le script JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bouton Retour -->
+    <div class="text-center mt-4">
+      <button class="btn btn-secondary" id="retourButton">Retour</button>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('retourButton').addEventListener('click', function() {
+      window.location.href = 'service-dashboard.html';
+    });
+
+    fetch('list-pdv.php')
+      .then(response => response.json())
+      .then(data => {
+        console.log('Données récupérées :', data); // Ajouter un message de débogage
+        const tableBody = document.getElementById('pdvTableBody');
+        data.forEach(pdv => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${pdv.id}</td>
+            <td>${pdv.nom}</td>
+            <td>${pdv.adresse}</td>
+            <td>${pdv.zone}</td>
+            <td>${pdv.cree_par}</td>
+          `;
+          tableBody.appendChild(row);
+        });
+      })
+      .catch(error => console.error('Erreur lors de la récupération des points de vente :', error));
+  </script>
+</body>
+</html>

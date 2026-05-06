@@ -1,0 +1,10 @@
+/* styles.css */
+
+.is-invalid {
+    border-color: red;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+}

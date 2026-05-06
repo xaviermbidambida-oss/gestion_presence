@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            font-family: 'Arial', sans-serif;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        .card {
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .card:hover {
+            transform: scale(1.07);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .btn-back {
+            background-color: #ff4757;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-back:hover {
+            background-color: #e84118;
+        }
+        .card-title {
+            font-weight: bold;
+        }
+    </style>
+    <title>Tableau de Bord de l'Employé</title>
+</head>
+<body>
+    <div class="container text-center">
+        <h1 class="mb-4">✨ Tableau de Bord de l'Employé ✨</h1>   
+        <a href="connexion.html" class="btn btn-back">Retour</a><br><br>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center mb-4 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Enregistrer les Heures ⏰</h5>
+                        <a href="enregistrer_heures.html" class="btn btn-primary">Accéder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center mb-4 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Demander un Congé 🌴</h5>
+                        <a href="TADC.html" class="btn btn-success">Accéder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center mb-4 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Consulter les horaires 📅</h5>
+                        <a href="TAH.html" class="btn btn-warning">Accéder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 offset-md-4">
+                <div class="card text-center mb-4 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Accéder à la Galerie 📂</h5>
+                        <a href="ga.php" class="btn btn-info">Accéder</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

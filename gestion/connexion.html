@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONNECTEZ-VOUS!</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0062E6, #33AEFF); /* Dégradé de fond */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .welcome-section {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            font-size: 2rem;
+        }
+        .form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            margin-top: 30px;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .form-control, .form-select {
+            border-radius: 0.5rem;
+            border: 1px solid #ccc;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #33AEFF;
+            box-shadow: 0 0 5px rgba(51, 174, 255, 0.5);
+        }
+        .btn-primary {
+            background-color: #33AEFF;
+            border-color: #33AEFF;
+            transition: all 0.3s ease;
+            width: 100%;
+            padding: 10px;
+        }
+        .btn-primary:hover {
+            background-color: #0062E6;
+            border-color: #0062E6;
+        }
+        .btn-back {
+            background-color: #fff;
+            color: #33AEFF;
+            border: 1px solid #33AEFF;
+            padding: 8px 16px;
+            font-size: 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .btn-back:hover {
+            background-color: #33AEFF;
+            color: white;
+            border-color: #33AEFF;
+        }
+        .alert-info {
+            background-color: #f0f8ff;
+            color: #0056b3;
+            border: 1px solid #b3d8ff;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+        .footer {
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+        }
+        .navbar-nav .nav-link {
+            color: #007bff !important;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #0056b3 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <a href="inscription.html" class="btn btn-back me-2">Retour</a>
+            <a href="2.html" class="btn btn-secondary">Accueil</a>
+        </div>
+    </nav>
+
+    <!-- Section de bienvenue -->
+    <section class="welcome-section">
+        <h1>BIENVENUE A VOUS CHER UTILISATEUR!</h1>
+    </section>
+
+    <!-- Formulaire de connexion -->
+    <section class="form-section">
+        <form action="connexion.php" method="post" class="needs-validation" novalidate>
+            <h2 class="text-center mb-4 text-primary">Se connecter</h2>
+
+            <div class="alert alert-info" role="alert">
+                ⚠️ Veuillez remplir tous les champs correctement.
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="matricules" class="form-label">Matricule</label>
+                <input type="text" class="form-control" name="matricules" id="matricules" required placeholder="Saisissez votre matricule" autocomplete="off">
+                <div class="invalid-feedback">Veuillez renseigner votre matricule.</div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="Statut" class="form-label">Statut</label>
+                <select class="form-select" id="Statut" name="Statut" required>
+                    <option value="">Sélectionnez un statut</option>
+                    <option value="Employé">Employé</option>
+                    <option value="Administrateur">Administrateur</option>
+                    <option value="Super Administrateur">Super Administrateur</option>
+                </select>
+                <div class="invalid-feedback">Veuillez sélectionner un statut.</div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="password" class="form-label">Mot de passe</label>
+                <input type="password" class="form-control" name="password" id="password" required placeholder="Saisissez votre mot de passe">
+                <div class="invalid-feedback">Veuillez renseigner votre mot de passe.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Se connecter</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2025 Votre Entreprise | Tous droits réservés</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-0hQ5mEcoO2S0Sz0JcvQ0smFbDLdbUfQcl3Lyajvc59Dfd7gkYATJ0Ut6AW8bOEyg" crossorigin="anonymous"></script>
+    <script>
+        // Exemple de validation de formulaire
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+</body>
+</html>

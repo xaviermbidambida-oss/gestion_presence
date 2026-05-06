@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord</title>
+    <link rel="stylesheet" href="tableauadmincss.css">
+    <script>
+        function showSection(section) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(s => s.style.display = 'none');
+            document.getElementById(section).style.display = 'block';
+        }
+
+        window.onload = () => {
+            showSection('gererAbsences'); // Afficher par défaut la section Gérer les absences
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <form action="tableauadminphp.php"></form>
+        <h2>Tableau de bord</h2>
+        <nav>
+            <button onclick="showSection('gererAbsences')">Gérer les absences</button><br><br>
+            <button onclick="showSection('validerConges')">Valider les demandes de congé</button><br><br>
+            <button onclick="showSection('statistiques')">Consulter les statistiques</button><br>
+        </nav>
+        
+        <!-- Section pour Gérer les absences -->
+        <div id="gererAbsences" class="section">
+            <h3>Gérer les absences</h3>
+            <form id="absenceForm" onsubmit="return handleAbsence(event);">
+                <label for="absenceType">Type d'absence :</label>
+                <input type="text" id="absenceType" name="absenceType" required>
+
+                <label for="absenceDate">Date de l'absence :</label>
+                <input type="date" id="absenceDate" name="absenceDate" required>
+
+                <button type="submit">Enregistrer Absence</button><br>
+                <button type="button" onclick="modifyAbsence();">Modifier Absence</button><br>
+                <button type="button" onclick="deleteAbsence();">Supprimer Absence</button><br>
+            </form>
+            <div id="absencesList"></div>
+        </div>
+
+        <!-- Section pour Valider les demandes de congé -->
+        <div id="validerConges" class="section" style="display:none;">
+            <h3>Valider les demandes de congé</h3>
+            <div id="demandesCongeList">
+                <label>
+                    <input type="radio" name="demande" value="approuver"> Approuver
+                </label><br>
+                <label>
+                    <input type="radio" name="demande" value="refuser"> Refuser
+                </label><br>
+                <label>
+                    <input type="radio" name="demande" value="metreEnAttente"> Mettre en attente
+                </label><br>
+                <button type="button" onclick="validateDemande();">Valider Demande</button><br><br>
+                <div id="statusDemandeList"></div>
+            </div>
+        </div>
+
+        <!-- Section pour Consulter les statistiques -->
+        <div id="statistiques" class="section" style="display:none;">
+            <h3>Consulter les statistiques de l'équipe</h3>
+            <p>Statistiques des absences et congés : [À implémenter]</p>
+        </div>
+    </div>
+
+    <script>
+        let absences = []; // Stockage des absences
+
+        function handleAbsence(event) {
+            event.preventDefault();
+            const absenceType = document.getElementById("absenceType").value;
+            const absenceDate = document.getElementById("absenceDate").value;
+
+            const absence = { type: absenceType, date: absenceDate, status: 'En attente' };
+            absences.push(absence); // Ajouter l'absence à la liste
+            updateAbsenceList(); // Mettre à jour l'affichage des absences
+
+            document.getElementById("absenceForm").reset(); // Réinitialiser le formulaire
+        }
+
+        function updateAbsenceList() {
+            const list = document.getElementById("absencesList");
+            list.innerHTML = '<h4>Liste des absences :</h4>' + absences.map((absence, index) => {
+                return <div>${absence.type} - ${absence.date} <strong>[${absence.status}]</strong></div>;
+            }).join('');
+        }
+
+        function deleteAbsence() {
+            const index = prompt("Entrez l'index de l'absence à supprimer (commence par 0) :");
+            if (index >= 0 && index < absences.length) {
+                absences.splice(index, 1);
+                updateAbsenceList();
+            } else {
+                alert("Indice invalide.");
+            }
+        }
+
+        function modifyAbsence() {
+            const index = prompt("Entrez l'index de l'absence à modifier (commence par 0) :");
+            if (index >= 0 && index < absences.length) {
+                const absenceType = prompt("Nouveau type d'absence :", absences[index].type);
+                const absenceDate = prompt("Nouvelle date de l'absence :", absences[index].date);
+                absences[index].type = absenceType;
+                absences[index].date = absenceDate;
+                updateAbsenceList();
+            } else {
+                alert("Indice invalide.");
+            }
+        }
+
+        function validateDemande() {
+            const selected = document.querySelector('input[name="demande"]:checked');
+            if (selected) {
+                const statusMessage = La demande est ${selected.value === 'approuver' ? 'approuvée' : selected.value === 'refuser' ? 'refusée' : 'mise en attente'}.;
+                document.getElementById("statusDemandeList").innerHTML = statusMessage;
+            } else {
+                alert("Veuillez sélectionner une demande.");
+            }
+        }
+    </script>
+</body>
+</html>

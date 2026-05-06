@@ -1,0 +1,154 @@
+/* Styles Globaux */
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url(2030.jpg) no-repeat fixed 50% 50%;
+    background-size:cover  
+  }
+    .bienvenue{
+        color: greenyellow;
+    }
+  
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #ffffff(106, 255, 0); /* Un gris très clair pour un fond neutre */
+    margin: 0;
+    padding: 0;
+}
+@import "bootstrap/scss/bootstrap";
+
+$utilities: map-merge(
+  $utilities,
+  (
+    "cursor": (
+      property: cursor,
+      class: cursor,
+      responsive: true,
+      values: auto pointer grab,
+    )
+  )
+);
+
+nav {
+    background-color: #00ff4c; /* Un VERT foncé pour la barre de navigation */
+    padding: 10px 20px;
+}
+
+nav li {
+    display: inline; /* Alignement horizontal des liens */
+}
+
+nav a {
+    color: #ffffff; /* Couleur blanche pour le texte des liens */
+    text-decoration: none; /* Retirer le soulignement des liens */
+    padding: 10px 15px; /* Ajout de padding pour l'aisance au clic */
+}
+
+nav a:hover {
+    background-color: #345e40; /* Une couleur légèrement plus claire au survol */
+}
+
+/* Section d'accueil */
+.dls {
+    text-align: center;
+    margin: 20px 0;
+}
+
+h1 {
+    font-size: 200px; /*Agrandir le titre*/
+    text-decoration: underline; /*souligner le titre*/
+    font-weight: bold; /*mettre en gras*/
+    font-style: italic; /*mettre en italique*/
+    color: yellow; /* Une couleur verte foncé pour le texte */
+    font-size: 2em;
+    font-style: oblique;
+}
+
+/* Styles du formulaire */
+.formulaire {
+    background: floralwhite; /* Fond blanc pour le formulaire */
+    max-width: 600px; /* Largeur maximale pour le formulaire */
+    margin: 20px auto; /* Centrer le formulaire dans la page */
+    padding: 20px; /* Ajout de padding pour un espacement interne */
+    border-radius: 8px; /* Coins arrondis */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Ombre légère */
+}
+
+.h1 {
+    color: #2980b9; /* Un bleu modéré pour le titre du formulaire */
+    text-align: center;
+}
+
+label {
+    display: block; /* Chaque label occupe une ligne entière */
+    margin: 10px 0 5px; /* Marges pour espacement */
+    font-weight: bold; /* Mise en gras des labels */
+    color: none; /* Couleur du texte du label */
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"] {
+    width: 100%; /* Pleine largeur */
+    padding: 10px; /* Espace intérieur */
+    margin-bottom: 15px; /* Espacement entre les champs */
+    border: 1px solid none; /* Bordure légère grise */
+    border-radius: 4px; /* Coins légèrement arrondis */
+    transition: border-color 0.3s ease; /* Transitions douces pour les interactions */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus {
+    border-color: none; /* Couleur de la bordure au focus */
+    outline: none; /* Retirer le contour par défaut */
+}
+
+.bouton {
+    background-color: none; /* Un bleu modéré pour le bouton */
+    color: none
+    ; /* Texte en blanc */
+    border: none; /* Pas de bordure */
+    padding: 10px; /* Espacement interne */
+    border-radius: 4px; /* Coins arrondis */
+    cursor: pointer; /* Changer le curseur au passage sur le bouton */
+    width: 100%; /* Pleine largeur pour le bouton */
+    transition: background-color 0.3s ease; /* Transition douce pour le changement de couleur */
+}
+
+.bouton:hover {
+    background-color: #34db63; /* Couleur plus claire au survol */
+}
+
+/* Lien pour trouver du personnel */
+.lien {
+    text-align: center;
+    margin: 20px 0; /* Espacement autour du lien */
+}
+
+.lien a {
+    color: green; /* Couleur de texte bleu pour le lien */
+    text-decoration: khaki; /* Pas de soulignement */
+}
+
+.lien a:hover {
+    text-decoration: underline; /* Souligner le lien au hover */
+    <style>
+		#calendrier {
+			width: 200px;
+			height: 200px;
+			border: 1px solid #ccc;
+			padding: 10px;
+			text-align: center;
+		}
+		#horloge {
+			font-size: 24px;
+			font-weight: bold;
+			margin-top: 10px;
+		}
+	</style>
+}

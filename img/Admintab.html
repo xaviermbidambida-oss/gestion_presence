@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Gestion de Présence - CAMTEL</title>
+    <link rel="stylesheet" href="sss.css">
+</head>
+<body>
+</div>
+
+<div id="mainSection" style="display: none;">
+    <h2>Bienvenue dans le système de gestion de congés de CAMTEL</h2>
+    <div id="slideshow">
+        <div class="slide">Consultez votre solde de congés payés.</div>
+        <div class="slide">Consultez votre solde de congés maladie.</div>
+        <div class="slide">Déposez une demande de congé.</div>
+        <div class="slide">Les congés sont importants pour votre bien-être!</div>
+        <div class="slide">Respectez vos jours de congé restants.</div>
+        <div class="slide">Utilisez vos congés de manière responsable.</div>
+        <div class="slide">Les congés non pris ne sont pas reportés!</div>
+        <div class="slide">Pour toute question, contactez l'administration.</div>
+    </div>
+
+    <h3>Consulter le solde de congés :</h3>
+    <div>
+        <button onclick="showLeaveBalance('payés')">Solde Congés Payés</button>
+        <button onclick="showLeaveBalance('maladie')">Solde Congés Maladies</button>
+    </div>
+    
+    <div id="leaveBalance" style="display: none;">
+        <p id="balanceInfo"></p>
+    </div>
+
+    <h3>Demande de Congé</h3>
+    <form id="leaveRequestForm" onsubmit="submitRequest(event)">
+        <label for="leaveDays">Nombre de jours de congé :</label>
+        <input type="number" id="leaveDays" required>
+        <button type="submit">Soumettre la demande</button>
+    </form>
+    <p id="requestMessage"></p>
+    
+    <div id="countdown" style="display:none;">
+       <p>Pour votre demande de congé : <span id="countdownDays"></span> jours restants.</p>
+       <body>
+
+        <div class="container hidden" id="mainContainer">
+            <h1>Gestion des Congés - CAMTEL</h1>
+            <table id="leaveTable">
+                <thead>
+                    <tr>
+                        <th>Type de Congé</th>
+                        <th>Solde</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Congés Payés</td>
+                        <td id="paidLeave">25</td>
+                    </tr>
+                    <tr>
+                        <td>Congés Maladie</td>
+                        <td id="sickLeave">15</td>
+                    </tr>
+                </tbody>
+            </table>
+        
+            <div class="countdown" id="countdown">
+                <h3>Compte à rebours des congés</h3>
+                <p id="countdownMessage"></p>
+            </div>
+        
+            <div class="slideshow-container" id="slideshow">
+                <div class="mySlides fade">
+                    <div class="text">Consultez vos soldes de congés régulièrement.</div>
+                </div>
+                <div class="mySlides fade">
+                    <div class="text">Ne laissez pas vos congés payés expirer.</div>
+                </div>
+                <div class="mySlides fade">
+                    <div class="text">Les congés maladie sont là pour vous aider.</div>
+                </div>
+                <div class="mySlides fade">
+                    <div class="text">Planifiez vos vacances à l'avance!</div>
+                </div>
+                <div class="mySlides fade">
+                   <div class="text">Prenez soin de votre santé avec des congés maladie.</div>
+                </div>            <div class="mySlides fade">
+                    <div class="text">Les congés sont un droit, utilisez-les judicieusement.</div>
+                </div>
+                <div class="mySlides fade">
+                    <div class="text">Pensez à faire une demande si nécessaire.</div>
+                </div>
+                <div class="mySlides fade">
+                    <div class="text">Demandez de l'aide si vous avez des questions sur vos congés.</div>
+                </div>
+            </div>
+        </div>
+        
+            <script src="java.js"></script>
+        </body>
+    </div>
+</div>
+</style>
+</head>
+<body>
+
+<div class="container hidden" id="mainContainer">
+<h1>Gestion des Congés - CAMTEL</h1>
+<table id="leaveTable">
+    <thead>
+        <tr>
+            <th>Type de Congé</th>
+            <th>Solde</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Congés Payés</td>
+            <td id="paidLeave">25</td>
+        </tr>
+        <tr>
+            <td>Congés Maladie</td>
+            <td id="sickLeave">15</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="countdown" id="countdown">
+    <h3>Compte à rebours des congés</h3>
+    <p id="countdownMessage"></p>
+</div>
+
+<div class="slideshow-container" id="slideshow">
+    <div class="mySlides fade">
+        <div class="text">Consultez vos soldes de congés régulièrement.</div>
+    </div>
+    <div class="mySlides fade">
+        <div class="text">Ne laissez pas vos congés payés expirer.</div>
+    </div>
+    <div class="mySlides fade">
+        <div class="text">Les congés maladie sont là pour vous aider.</div>
+    </div>
+    <div class="mySlides fade">
+        <div class="text">Planifiez vos vacances à l'avance!</div>
+    </div>
+    <div class="mySlides fade">
+        <div class="text">Prenez soin de votre santé avec des congés maladie.</div>
+    </div>            <div class="mySlides fade">
+        <div class="text">Les congés sont un droit, utilisez-les judicieusement.</div>
+    </div>
+    <div class="mySlides fade">
+        <div class="text">Pensez à faire une demande si nécessaire.</div>
+    </div>
+    <div class="mySlides fade">
+        <div class="text">Demandez de l'aide si vous avez des questions sur vos congés.</div>
+    </div>
+</div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+<button onclick="showRequestForm()">Faire une Demande de Congé</button>
+
+<div id="requestForm">
+    <h3>Formulaire de Demande de Congé</h3>
+    <input type="number" id="requestIdentifiant" placeholder="Votre ID" required>
+    <input type="text" id="requestName" placeholder="Votre nom" required>
+    <input type="text" id="requestReason" placeholder="Votre raison" required>
+    <input type="number" id="daysRequested" placeholder="Jours demandés" required min="1">
+    <button onclick="submitRequest()">Soumettre la Demande</button>
+    <div id="requestMessage" class="message"></div>
+</div>
+</div>
+<nav>
+    <ul>
+        <a href="enregistrement.html">Enregistrement des Heures</a>
+        </li><a href="demandeconge.html">Demande de congé</a>
+        <a href="horaire.html">Consulter les horaires</a>
+        <a href="authadmin.html">Administrateur</a>
+        <li><a href="#employee-management">Gestion des Employés</a></li>
+    </ul>
+</nav>
+
+<script src="n.js"></script>
+</body>
+</html>

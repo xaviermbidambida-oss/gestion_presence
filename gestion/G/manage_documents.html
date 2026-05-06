@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Documents</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Gestion des Documents</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th>Date de Chargement</th>
+                    <th>Mots Clés</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Documents -->
+                <tr>
+                    <td>1</td>
+                    <td>Document1.pdf</td>
+                    <td>01/01/2025</td>
+                    <td>exemple, pdf</td>
+                    <td>
+                        <a href="download_document.php?file=Document1.pdf" class="btn btn-primary btn-action">Télécharger</a>
+                        <a href="edit_document.php?id=1" class="btn btn-warning btn-action">Modifier</a>
+                        <a href="delete_document.php?id=1" class="btn btn-danger btn-action">Supprimer</a>
+                    </td>
+                </tr>
+                <!-- Autres documents -->
+            </tbody>
+        </table>
+        <a href="admin_dashboard.html" class="btn btn-secondary mt-3">Retour</a>
+    </div>
+</body>
+</html>

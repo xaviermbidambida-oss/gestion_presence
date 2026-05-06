@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heures Enregistrées</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .print-area {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Heures Enregistrées</h1>
+        <div class="text-right mb-3">
+            <button class="btn btn-primary" id="print-btn">Imprimer</button>
+        </div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Heure de début</th>
+                    <th>Heure de fin</th>
+                    <th>Durée</th>
+                </tr>
+            </thead>
+            <tbody id="data-tbody">
+                <!-- Les données des heures seront injectées ici -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Exemple de données; en pratique, vous récupérerez ça depuis la base de données
+        const heuresData = [
+            { id: 1, date: '2023-09-01', debut: '08:00', fin: '16:00', duree: '8h' },
+            { id: 2, date: '2023-09-02', debut: '09:00', fin: '17:00', duree: '8h' },
+            // Ajoutez d'autres entrées ici
+        ];
+
+        // Fonction pour afficher les données
+        function afficherDonnees() {
+            const tbody = document.getElementById('data-tbody');
+            heuresData.forEach(heure => {
+                const row = <tr>
+                    <td>${heure.id}</td>
+                    <td>${heure.date}</td>
+                    <td>${heure.debut}</td>
+                    <td>${heure.fin}</td>
+                    <td>${heure.duree}</td>
+                </tr>;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Fonction d'impression
+        function imprimer() {
+            const printContents = document.querySelector('.container').innerHTML;
+            const win = window.open('', '', 'height=400,width=600');
+            win.document.write('<html><head><title>Impression</title>');
+            win.document.write('<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">');
+            win.document.write('</head><body>');
+            win.document.write(printContents);
+            win.document.write('</body></html>');
+            win.document.close();
+            win.print();
+        }
+
+        // Événement pour le bouton d'impression
+        document.getElementById('print-btn').onclick = imprimer;
+
+        // Appel de la fonction pour afficher les données
+        afficherDonnees();
+    </script>
+</body>
+</html>

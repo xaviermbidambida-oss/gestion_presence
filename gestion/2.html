@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - CAMTEL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            color: white;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            transition: background-color 1s ease;
+        }
+
+        /* Effet de subdivision du fond en plusieurs couleurs avec dégradé animé */
+        .overlay {
+            width: 100%;
+            height: 100%;
+            padding: 50px 0;
+            text-align: center;
+            backdrop-filter: blur(5px); /* Flou derrière le contenu */
+            animation: gradientAnimation 10s ease infinite;
+            background: linear-gradient(45deg, #ff5733, #1e90ff, #ffa500, #ff1493, #32cd32);
+            background-size: 400% 400%;
+        }
+
+        /* Animation de dégradé linéaire fluide */
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Transition en rideau pour CAMEROON TELECOMMUNICATIONS */
+        .main-title {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            overflow: hidden;
+            white-space: nowrap;
+            color: #fff;
+            opacity: 0;
+            animation: reveal 1s ease-out forwards, colorChange 1s 1s infinite alternate;
+        }
+
+        /* Animation de "rideau" qui fait apparaître le texte */
+        @keyframes reveal {
+            0% {
+                width: 0;
+                opacity: 0;
+            }
+            100% {
+                width: 100%;
+                opacity: 1;
+            }
+        }
+
+        /* Animation de changement de couleur */
+        @keyframes colorChange {
+            0% {
+                color: #ff5733;
+            }
+            25% {
+                color: #1e90ff;
+            }
+            50% {
+                color: #ffa500;
+            }
+            75% {
+                color: #ff1493;
+            }
+            100% {
+                color: #32cd32;
+            }
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #f1f1f1;
+            font-weight: 500;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        #date-time {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #f1f1f1;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            margin: 10px;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-inscription {
+            background-color: #ff5733;
+            color: white;
+        }
+
+        .btn-connexion {
+            background-color: #1e90ff;
+            color: white;
+        }
+
+        .btn-inscription:hover {
+            background-color: #e04e2b;
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-connexion:hover {
+            background-color: #177bd1;
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        #message {
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            transition: background-color 0.5s ease, transform 0.3s ease-in-out;
+            background-color: #ff5733;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .message-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Styles du footer */
+        .footer {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+            color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <img src="xav.jpg" alt="Logo CAMTEL" width="120" class="mb-4">
+        
+        <!-- Grand titre avec animation de couleur changeante pour chaque lettre -->
+        <h1 class="main-title">
+            <span class="word-cameroon">CAMEROON</span>
+            <span class="word-telecommunications">TELECOMMUNICATIONS</span>
+        </h1>
+
+        <h2>SYSTÈME DE GESTION DE PRÉSENCE</h2>
+        <div id="date-time"></div>
+        <div class="buttons">
+            <a href="inscription.html" class="btn-inscription">🔒 INSCRIPTION</a>
+            <a href="connexion.html" class="btn-connexion">🔒 CONNEXION</a>
+        </div>
+        
+        <!-- Message dynamique -->
+        <div class="message-container">
+            <div id="message">Bienvenue sur CAMTEL !</div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction de mise à jour de l'heure en temps réel
+        function updateTime() {
+            document.getElementById('date-time').innerText = new Date().toLocaleString('fr-FR');
+        }
+        setInterval(updateTime, 1000);
+
+        // Liste des messages dynamiques avec des couleurs uniques
+        const messages = [
+            { text: "Profitez des meilleures offres de télécommunication !", color: "#ff5733" },
+            { text: "Rejoignez CAMTEL pour un service fiable.", color: "#1e90ff" },
+            { text: "Accédez à Internet haut débit !", color: "#4caf50" },
+            { text: "Solutions d'entreprise sur mesure.", color: "#ffa500" },
+            { text: "Un service client disponible 24h/24.", color: "#ff1493" },
+            { text: "Bénéficiez des meilleures promotions !", color: "#ff6347" },
+            { text: "Votre satisfaction, notre priorité.", color: "#32cd32" },
+            { text: "La connexion la plus rapide au Cameroun.", color: "#00bfff" },
+            { text: "Innovation et performance au rendez-vous.", color: "#ff6347" },
+            { text: "Sécurité et confidentialité garanties.", color: "#ff1493" },
+            { text: "Explorez nos nouveaux services numériques !", color: "#4caf50" }
+        ];
+
+        // Changer les messages toutes les 2 secondes
+        function changeMessage() {
+            let index = Math.floor(Math.random() * messages.length);
+            let messageElement = document.getElementById("message");
+            messageElement.innerText = messages[index].text;
+            messageElement.style.backgroundColor = messages[index].color;
+        }
+        setInterval(changeMessage, 2000); // L'intervalle de 2 secondes pour changer le message
+    </script>
+</body>
+</html>

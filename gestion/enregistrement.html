@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Heures</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #74ebd5, #acb6e5);
+      color: #212529;
+      font-family: 'Arial', sans-serif;
+    }
+    .form-card {
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      background: #ffffff;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .form-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    h1 {
+      color: #343a40;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .btn {
+      font-weight: bold;
+      border-radius: 25px;
+    }
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+    .btn-success {
+      background-color: #28a745;
+      border: none;
+    }
+    .btn-success:hover {
+      background-color: #1e7e34;
+    }
+    .footer {
+      background: rgba(0, 0, 0, 0.1);
+      border-top: 2px solid #007bff;
+    }
+    .form-group label {
+      font-weight: bold;
+    }
+    .form-control {
+      border-radius: 25px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s ease;
+    }
+    .form-control:focus {
+      box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <a class="navbar-brand" href="#">Gestion des Heures</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a href="2.html" class="btn btn-secondary mx-2">Accueil</a></li>
+      <li class="nav-item"><a href="SAtableau.html" class="btn btn-primary mx-2">Retour</a></li>
+      <li class="nav-item"><a href="contactss.php" class="btn btn-warning mx-2">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Gestion des Heures ⏰</h1>
+  <div class="card form-card p-4">
+    <div class="card-header bg-primary text-white text-center">
+      <h5 class="mb-0">Formulaire d'Enregistrement</h5>
+    </div>
+    <form action="enregistrement.php" method="post" class="p-4">
+      <div class="form-group">
+        <label for="matricule">Matricule:</label>
+        <input type="text" class="form-control" id="matricule" name="matricule" required>
+      </div>
+      <div class="form-group">
+        <label for="nom">Nom:</label>
+        <input type="text" class="form-control" id="nom" name="nom" required>
+      </div>
+      <div class="form-group">
+        <label for="date">Date:</label>
+        <input type="date" class="form-control" id="date" name="date" required>
+      </div>
+      <div class="form-group">
+        <label for="heure_debut">Heure de Début:</label>
+        <input type="time" class="form-control" id="heure_debut" name="heure_debut" required>
+      </div>
+      <div class="form-group">
+        <label for="heure_fin">Heure de Fin:</label>
+        <input type="time" class="form-control" id="heure_fin" name="heure_fin" required>
+      </div>
+      <div class="form-group">
+        <label for="duree_pause">Durée de la Pause (en minutes):</label>
+        <input type="number" class="form-control" id="duree_pause" name="duree_pause" min="0">
+      </div>
+      <div class="form-group">
+        <label for="duree_deplacement">Durée du Déplacement (en minutes):</label>
+        <input type="number" class="form-control" id="duree_deplacement" name="duree_deplacement" min="0">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block mt-4">Soumettre</button>
+    </form>
+    <div class="card-body text-center">
+      <a href="genererrapport.php" class="btn btn-success btn-block mt-3">Générer Rapport</a>
+    </div>
+  </div>
+</div>
+
+<footer class="text-center footer py-3 mt-5">
+  <p class="mb-0">© 2025 Gestion des Heures. Tous droits réservés. 📅</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de Bord - Agent de Terrain</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center mt-5">Tableau de Bord de l'Agent</h2>
+    
+    <!-- Bouton Gestion de point de vente -->
+    <div class="text-center mt-4">
+      <button class="btn btn-secondary" id="gestionPdvButton">Gestion de point de vente</button>
+    </div>
+
+    <!-- Formulaire d'ajout de point de vente -->
+    <div class="card mt-4">
+      <div class="card-body">
+        <h5 class="card-title">Enregistrer un nouveau point de vente</h5>
+        <form id="addPdvForm">
+          <div class="form-group">
+            <label for="nom">Nom du point de vente</label>
+            <input type="text" class="form-control" id="nom" placeholder="Entrez le nom du point de vente">
+          </div>
+          <div class="form-group">
+            <label for="adresse">Adresse</label>
+            <input type="text" class="form-control" id="adresse" placeholder="Entrez l'adresse">
+          </div>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bouton Retour -->
+    <div class="text-center mt-4">
+      <button class="btn btn-secondary" id="retourButton">Retour</button>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="agent-dashboard.js"></script>
+  <script>
+    document.getElementById('gestionPdvButton').addEventListener('click', function() {
+      window.location.href = 'gestion-pdv.html';
+    });
+
+    document.getElementById('retourButton').addEventListener('click', function() {
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

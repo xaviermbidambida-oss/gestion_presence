@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Utilisateurs</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Gestion des Utilisateurs</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Utilisateurs -->
+                <tr>
+                    <td>1</td>
+                    <td>Nom1</td>
+                    <td>Prénom1</td>
+                    <td>email@example.com</td>
+                    <td>
+                        <a href="#" class="btn btn-warning btn-action">Modifier</a>
+                        <a href="#" class="btn btn-danger btn-action">Supprimer</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Ajouter un Utilisateur</h3>
+        <form action="add_user.php" method="post">
+            <div class="form-group">
+                <label for="nom">Nom :</label>
+                <input type="text" class="form-control" name="nom" id="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="prenom">Prénom :</label>
+                <input type="text" class="form-control" name="prenom" id="prenom" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email :</label>
+                <input type="email" class="form-control" name="email" id="email" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </form>
+        <a href="admin_dashboard.html" class="btn btn-secondary mt-3">Retour</a>
+    </div>
+</body>
+</html>

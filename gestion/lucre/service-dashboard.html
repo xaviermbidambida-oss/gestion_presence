@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de Bord - Administrateur de Service</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center mt-5">Tableau de Bord de l'Administrateur de Service</h2>
+    
+    <!-- Boutons -->
+    <div class="text-center mt-4">
+      <button class="btn btn-primary" onclick="window.location.href='create-pdv.html'">Enregistrer un Point de Vente</button>
+      <button class="btn btn-primary" onclick="window.location.href='list-pdv.html'">Lister les Points de Vente</button>
+      <button class="btn btn-primary" onclick="window.location.href='create-user.html'">Créer un Utilisateur</button>
+      <button class="btn btn-primary" onclick="window.location.href='list-agents.html'">Lister les Agents de Terrain</button>
+      <button class="btn btn-primary" onclick="window.location.href='assign-zone.html'">Attribuer une Zone</button>
+    </div>
+
+    <!-- Bouton Retour -->
+    <div class="text-center mt-4">
+      <button class="btn btn-secondary" id="retourButton">Retour</button>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('retourButton').addEventListener('click', function() {
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

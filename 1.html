@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <h1 id="grand-titre">SYSTEME DE GESTION DE PRESENCE</h1><br>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire de Connexion</title>
+    <link rel="stylesheet" href="css.css">
+    <script>
+        function validateForm(event) {
+            // Empêche la soumission du formulaire par défaut
+            event.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const correctPassword = 'CAMTEL';
+
+            if (password !== correctPassword) {
+                alert('Mot de passe incorrect');
+                return false; // Empêche la soumission du formulaire
+            }
+            alert('Connexion réussie !'); // Message de succès
+            document.getElementById('loginForm').submit(); // Soumet le formulaire si le mot de passe est correct
+            return true; // Autorise la soumission du formulaire
+        }
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #loginForm {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        input[type="password"], button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Authentification</h2>
+        <form action="2.html" method="POST" onsubmit="return authenticate();">
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+    
+            <button type="submit">Se connecter</button>
+        </form>
+    </div>
+</body>
+</html>

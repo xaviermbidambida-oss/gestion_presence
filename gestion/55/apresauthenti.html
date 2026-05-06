@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord</title>
+    <link rel="stylesheet" href="css.css">
+    <script>
+        function showSection(section) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(s => s.style.display = 'none');
+            document.getElementById(section).style.display = 'block';
+        }
+
+        window.onload = () => {
+            showSection('enregistrement'); // Afficher par défaut la section d'enregistrement
+        }
+    </script>
+<div id="date-time" class="date-time">
+</div>
+</header>
+
+<!-- Contenu Principal -->
+<div class="container">
+<!-- Ajoutez ici le reste de votre contenu -->
+</div>
+
+<script src="java.js"></script>
+<body>
+    <div class="container">
+        <h2>Tableau de bord</h2>
+        <nav>
+            <button onclick="showSection('enregistrement')">Enregistrer les heures de travail</button>
+            <button onclick="showSection('demande-conge')">Demander un congé</button><br><br>
+            <button onclick="showSection('consultation')">Consulter planning</button><br><br>
+            <button onclick="showSection('consultation')">Consulter son solde congé</button><br><br><br>
+        </nav>
+        
+        <!-- Section pour Enregistrer les heures de travail -->
+        <div id="enregistrement" class="section">
+            <h3>Enregistrer les heures de travail</h3>
+            <form action="traitement_heures.php" method="POST">
+                <label for="heure_arrivee">Heure d'arrivée :</label>
+                <input type="datetime-local" id="heure_arrivee" name="heure_arrivee" required>
+
+                <label for="heure_depart">Heure de départ :</label>
+                <input type="datetime-local" id="heure_depart" name="heure_depart" required>
+
+                <label for="pause">Pause :</label>
+                <input type="text" id="pause" name="pause" placeholder="Durée de la pause" required>
+
+                <label for="deplacement">Déplacement :</label>
+                <input type="text" id="deplacement" name="deplacement" placeholder="Motif du déplacement" required>
+
+                <button type="submit">Enregistrer</button>
+            </form>
+        </div>
+
+        <!-- Section pour Demander un congé -->
+        <div id="demande-conge" class="section" style="display:none;">
+            <h3>Demander un congé</h3>
+            <form action="traitement_conge.php" method="POST">
+                <label>
+                    <input type="radio" name="type_conge" value="conge_paye" required>
+                    Congé payé
+                </label><br>
+                <label>
+                    <input type="radio" name="type_conge" value="conge_maladie">
+                    Congé maladie
+                </label><br>
+                <label>
+                    <input type="radio" name="type_conge" value="conge_sans_solde">
+                    Congé sans solde
+                </label><br>
+                <label>
+                    <input type="radio" name="type_conge" value="conge_exceptionnel">
+                    Congé exceptionnel
+                </label><br>
+                <button type="submit">Demander</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

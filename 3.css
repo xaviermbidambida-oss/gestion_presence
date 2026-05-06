@@ -1,0 +1,89 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma,Geneva, Verdana, sans-serif;
+    background: url(2033.jpg) no-repeat fixed 50%;
+    background: url(2033.jpg) no-repeat fixed 50%;
+    background-size:cover 
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+}
+
+.main-title {
+    font-size: 64px; /* Taille de police du titre */
+    color: deepskyblue; /* Couleur du titre */
+}
+
+.subtitle {
+    font-size: 36px; /* Taille de police du sous-titre */
+    color: yellow; /* Couleur du sous-titre */
+    margin: 20px 0; /* Marge autour du sous-titre */
+}
+
+.date-time {
+    font-size: 28px; /* Taille de la police de la date et heure */
+    margin: 20px 0; /* Marge autour de la date et heure */
+}
+
+.auth-container {
+    margin-top: 40px; /* Écart au-dessus de la section d'authentification */
+}
+
+.auth-title {
+    color: red; /* Couleur du titre de l'authentification */
+    font-size: 28px; /* Taille de police de l'authentification */
+    margin-bottom: 20px; /* Espace en bas */
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+label, input {
+    margin: 10px 0; /* Marge entre les éléments du formulaire */
+}
+
+input[type="password"],
+input[type="submit"] {
+    padding: 10px;
+    font-size: 16px; /* Taille de police des champs de saisie */
+}
+
+input[type="submit"] {
+    background-color: rgb(0, 255, 110); /* Couleur de fond du bouton */
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: rgb(0, 139, 7); /* Couleur de fond lors du survol */
+}
+
+.footer-content {
+    text-align: center; /* Centre le contenu du pied de page */
+    margin-top: 40px; /* Marge supérieure */
+}
+
+.footer-logo {
+    width: 150px; /* Largeur du logo */
+}
+
+
+.date-time {
+    font-size: 50px; /* Taille de la police */
+    text-align: center;
+    padding: 20px;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.1); /* Fond légèrement transparent */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}

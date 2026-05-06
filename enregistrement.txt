@@ -1,0 +1,21 @@
+<?php
+// Informations de connexion à la base de données
+$host = 'localhost'; // Adresse de l'hôte (généralement 'localhost')
+$dbname = 'base_de_gestion'; // Remplacez par le nom de votre base de données
+$username = 'nom_utilisateur'; // Remplacez par votre nom d'utilisateur de base de données
+$password = 'mot_de_passe'; // Remplacez par votre mot de passe de base de données
+
+try {
+    // Créer une instance de PDO (PHP Data Objects)
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
+
+    // Définir le mode d'erreur PDO pour les exceptions
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    echo "Connexion réussie à la base de données !"; // Message de connexion réussie (à supprimer en production)
+
+} catch (PDOException $e) {
+    // En cas d'erreur de connexion, afficher un message
+    echo "Erreur de connexion : " . $e->getMessage();
+}
+?>

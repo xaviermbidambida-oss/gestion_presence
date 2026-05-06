@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultation Solde Congés - CAMTEL</title>
+    <link rel="stylesheet" href="sss.css">
+    <script src="sss.js" defer></script>
+</head>
+<body>
+    <div class="consultation-container">
+        <h1>Consulter le solde de congés</h1>
+        <div class="leave-balance">
+            <h2>Solde de Congés Payés: <span id="paidLeave">30 jours</span></h2>
+            <h2>Solde de Congés Maladies: <span id="sickLeave">15 jours</span></h2>
+        </div>
+        <button onclick="startCountdown()">Prendre Congé</button>
+        <div id="countdown"></div>
+        <div class="request-form">
+            <h3>Demande de Congé</h3>
+            <form onsubmit="submitRequest(event)">
+                <label for="leaveType">Type de Congé:</label>
+                <select id="leaveType">
+                    <option value="paid">Congés Payés</option>
+                    <option value="sick">Congés Maladies</option>
+                </select>
+                <label for="daysRequested">Jours Demandés:</label>
+                <input type="number" id="daysRequested" min="1" required />
+                <button type="submit">Soumettre la demande</button>
+            </form>
+        </div>
+        <div id="requestMessage"></div>
+        <div id="slideshow" class="slideshow"></div>
+    </div>
+</body>
+</html>

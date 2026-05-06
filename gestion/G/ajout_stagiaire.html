@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un Stagiaire</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Ajouter un Stagiaire</h2>
+        <form method="POST" action="enregistrer_stagiaire.php" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="nom">Nom :</label>
+                <input type="text" class="form-control" id="nom" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="prenom">Prénom :</label>
+                <input type="text" class="form-control" id="prenom" name="prenom" required>
+            </div>
+            <div class="form-group">
+                <label for="date_naissance">Date de Naissance :</label>
+                <input type="date" class="form-control" id="date_naissance" name="date_naissance" required>
+            </div>
+            <div class="form-group">
+                <label for="adresse">Adresse :</label>
+                <textarea class="form-control" id="adresse" name="adresse"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="telephone">Numéro de Téléphone :</label>
+                <input type="text" class="form-control" id="telephone" name="telephone">
+            </div>
+            <div class="form-group">
+                <label for="email">Adresse Email :</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="etablissement">Établissement d'Enseignement :</label>
+                <input type="text" class="form-control" id="etablissement" name="etablissement">
+            </div>
+            <div class="form-group">
+                <label for="filiere">Filière / Spécialisation :</label>
+                <input type="text" class="form-control" id="filiere" name="filiere">
+            </div>
+            <div class="form-group">
+                <label for="niveau_etudes">Niveau d'Études :</label>
+                <input type="text" class="form-control" id="niveau_etudes" name="niveau_etudes">
+            </div>
+            <div class="form-group">
+                <label for="date_debut_stage">Date de Début du Stage :</label>
+                <input type="date" class="form-control" id="date_debut_stage" name="date_debut_stage" required>
+            </div>
+            <div class="form-group">
+                <label for="date_fin_stage">Date de Fin du Stage :</label>
+                <input type="date" class="form-control" id="date_fin_stage" name="date_fin_stage" required>
+            </div>
+            <div class="form-group">
+                <label for="departement">Département d'Affectation à CAMTEL :</label>
+                <input type="text" class="form-control" id="departement" name="departement">
+            </div>
+            <div class="form-group">
+                <label for="tuteur">Nom du Tuteur de Stage (Employé CAMTEL) :</label>
+                <input type="text" class="form-control" id="tuteur" name="tuteur">
+            </div>
+            <div class="form-group">
+                <label for="objet">Objet du Stage :</label>
+                <textarea class="form-control" id="objet" name="objet"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="convention_stage">Convention de Stage (PDF) :</label>
+                <input type="file" class="form-control-file" id="convention_stage" name="convention_stage">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Enregistrer</button>
+        </form>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

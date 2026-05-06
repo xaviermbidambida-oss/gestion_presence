@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card {
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .game-card {
+            background-color: #e9ecef;
+        }
+    </style>
+    <title>Tableau de Bord de l'Employé</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center my-4">Tableau de Bord de l'Employé ✨</h1>   <a href="connexion.html" class="btn btn-primary btn-back">Retour</a><br><br>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Enregistrer les Heures ⏰</h5>
+                        <a href="enregistrer_heures.html" class="btn btn-primary">Accéder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Demander un Congé 🌴</h5>
+                        <a href="TADC.html" class="btn btn-success">Accéder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Consulter les horaires 📅</h5>
+                        <a href="TAH.html" class="btn btn-warning">Accéder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+            </div>
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Accéder à la Galerie 📂 </h5>
+                        <a href="ga.php" class="btn btn-warning">Accéder</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Jouer aux Jeux 🎮</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <title>Jeux 🎲</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center my-4">Jeux 🎉</h1>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Jeu 1: Deviner le Nombre 🎯</h5>
+                        <a href="#" class="btn btn-primary" onclick="guessNumber()">Jouer</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Jeu 2: Pierre-Feuille-Ciseaux ✂️</h5>
+                        <a href="#" class="btn btn-warning" onclick="rockPaperScissors()">Jouer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function guessNumber() {
+            let number = Math.floor(Math.random() * 100) + 1;
+            let guess = prompt("Devinez un nombre entre 1 et 100");
+            guess = parseInt(guess);
+            if (guess === number) {
+                alert("Bravo ! 🎊 Vous avez deviné le nombre correctement !");
+            } else {
+                alert("Désolé, le nombre était " + number + ". 😔");
+            }
+        }
+
+        function playTicTacToe() {
+            alert("Tic-Tac-Toe sous développement ! 🛠️");
+        }
+
+        function rockPaperScissors() {
+            let userChoice = prompt("Choisissez: Pierre, Feuille ou Ciseaux");
+            let choices = ['Pierre', 'Feuille', 'Ciseaux'];
+            let computerChoice = choices[Math.floor(Math.random() * 3)];
+            alert("Vous avez choisi " + userChoice + " et l'ordinateur a choisi " + computerChoice + ". 🤖");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            margin-top: 50px;
+            text-align: center;
+            flex-grow: 1; /* Permet à la section principale de prendre toute la place disponible */
+        }
+
+        .card {
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: scale(1.07);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-back {
+            background-color: #ff4757;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: #e84118;
+        }
+
+        .btn-deconnexion {
+            background-color: #ff6347;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-deconnexion:hover {
+            background-color: #e04e2b;
+        }
+
+        .card-title {
+            font-weight: bold;
+        }
+
+        .message-box {
+            display: none;
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .message-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            animation: pulse 1s infinite alternate;
+        }
+
+        .message-item:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0% { background-color: rgba(0, 0, 0, 0.4); }
+            50% { background-color: rgba(255, 255, 255, 0.3); }
+            100% { background-color: rgba(0, 0, 0, 0.4); }
+        }
+
+        footer {
+            background-color: #212529;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        
+        footer p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+    </style>
+    <title>Tableau de Bord de l'Employé</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-4">✨ Tableau de Bord de l'Employé ✨</h1>
+        
+        <!-- Boutons -->
+        <div class="d-flex justify-content-between mb-4">
+            <a href="connexion.html" class="btn btn-back">🔙 Retour</a>
+            <a href="2.html" class="btn btn-deconnexion">🔒 Déconnexion</a>
+        </div>
+
+        <!-- Tableau de bord avec les différentes options -->
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center mb-4 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Enregistrer les Heures ⏰</h5>
+                        <a href="enregistrer_heures.html" class="btn btn-primary">Accéder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center mb-4 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Demander un Congé 🌴</h5>
+                        <a href="TADC.html" class="btn btn-success">Accéder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center mb-4 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Consulter les horaires 📅</h5>
+                        <a href="TAH.html" class="btn btn-warning">Accéder</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 offset-md-4">
+                <div class="card text-center mb-4 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Accéder à la Galerie 📂</h5>
+                        <a href="ga.php" class="btn btn-info">Accéder</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages à lire - cachés, mais lus par synthèse vocale -->
+        <div class="message-box">
+            <div id="messages" style="display:none;">
+                <div class="message-item">Profitez des meilleures offres de télécommunication !</div>
+                <div class="message-item">Rejoignez CAMTEL pour un service fiable.</div>
+                <div class="message-item">Accédez à Internet haut débit !</div>
+                <div class="message-item">Solutions d'entreprise sur mesure.</div>
+                <div class="message-item">Un service client disponible 24h/24.</div>
+                <div class="message-item">Bénéficiez des meilleures promotions !</div>
+                <div class="message-item">Votre satisfaction, notre priorité.</div>
+                <div class="message-item">La connexion la plus rapide au Cameroun.</div>
+                <div class="message-item">Innovation et performance au rendez-vous.</div>
+                <div class="message-item">Sécurité et confidentialité garanties.</div>
+                <div class="message-item">Explorez nos nouveaux services numériques !</div>
+                <div class="message-item">Une couverture réseau exceptionnelle.</div>
+                <div class="message-item">Restez connecté partout, tout le temps.</div>
+                <div class="message-item">Une expérience utilisateur optimisée.</div>
+                <div class="message-item">Votre fidélité est récompensée.</div>
+                <div class="message-item">Des forfaits adaptés à tous vos besoins.</div>
+                <div class="message-item">Internet ultra-rapide à petit prix.</div>
+                <div class="message-item">Découvrez nos solutions cloud.</div>
+                <div class="message-item">Téléphonie et Internet en toute simplicité.</div>
+                <div class="message-item">Partenaire de votre croissance digitale.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour lire les messages de façon continue
+        const messages = [
+            "Profitez des meilleures offres de télécommunication !",
+            "Rejoignez CAMTEL pour un service fiable.",
+            "Accédez à Internet haut débit !",
+            "Solutions d'entreprise sur mesure.",
+            "Un service client disponible 24h/24.",
+            "Bénéficiez des meilleures promotions !",
+            "Votre satisfaction, notre priorité.",
+            "La connexion la plus rapide au Cameroun.",
+            "Innovation et performance au rendez-vous.",
+            "Sécurité et confidentialité garanties.",
+            "Explorez nos nouveaux services numériques !",
+            "Une couverture réseau exceptionnelle.",
+            "Restez connecté partout, tout le temps.",
+            "Une expérience utilisateur optimisée.",
+            "Votre fidélité est récompensée.",
+            "Des forfaits adaptés à tous vos besoins.",
+            "Internet ultra-rapide à petit prix.",
+            "Découvrez nos solutions cloud.",
+            "Téléphonie et Internet en toute simplicité.",
+            "Partenaire de votre croissance digitale."
+        ];
+
+        let speechSynthesis = window.speechSynthesis;
+        let msgIndex = 0;
+
+        // Fonction pour lire le message suivant de manière continue
+        function speakNextMessage() {
+            let msg = new SpeechSynthesisUtterance(messages[msgIndex]);
+            msg.lang = 'fr-FR';
+            msg.voice = speechSynthesis.getVoices().find(voice => voice.name === "Google Français"); // Utilisation de la voix féminine
+
+            speechSynthesis.speak(msg);
+
+            // Recommence au début une fois que le dernier message est lu
+            msgIndex = (msgIndex + 1) % messages.length;
+        }
+
+        // Lire le message suivant dès qu'un message est terminé
+        speechSynthesis.onend = function(event) {
+            speakNextMessage();
+        };
+
+        // Démarrer la lecture continue du premier message
+        speakNextMessage();
+
+        // Animer les messages en changeant leur couleur à intervalles
+        let colors = ["#FF5733", "#33FF57", "#3357FF", "#F533FF", "#FFC300"];
+        let colorIndex = 0;
+        
+        setInterval(function() {
+            document.querySelectorAll('.message-item').forEach(function(item) {
+                item.style.backgroundColor = colors[colorIndex];
+            });
+            colorIndex = (colorIndex + 1) % colors.length; // Change la couleur
+        }, 1500); // Tous les 1.5 secondes
+
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Employé. Tous droits réservés.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

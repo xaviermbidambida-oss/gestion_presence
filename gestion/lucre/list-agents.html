@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lister les Agents de Terrain</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center mt-5">Liste des Agents de Terrain</h2>
+
+    <!-- Liste des agents de terrain -->
+    <div id="agentsList" class="mt-4"></div>
+
+    <!-- Boutons Imprimer et Retour -->
+    <div class="text-center mt-4">
+      <button class="btn btn-info" onclick="window.print()">Imprimer la liste des agents</button>
+      <button class="btn btn-secondary" id="retourButton">Retour</button>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('retourButton').addEventListener('click', function() {
+      window.location.href = 'service-dashboard.html';
+    });
+
+    fetch('list-agents.php')
+      .then(response => response.json())
+      .then(data => {
+        const agentsList = document.getElementById('agentsList');
+        data.forEach(agent => {
+          const agentDiv = document.createElement('div');
+          agentDiv.className = 'card mb-3';
+          agentDiv.innerHTML = `
+            <div class="card-body">
+              <h5 class="card-title">${agent.nom} ${agent.prénom}</h5>
+              <p class="card-text">Matricule: ${agent.matricule}</p>
+              <p class="card-text">Zone: ${agent.zone_nom}</p>
+            </div>
+          `;
+          agentsList.appendChild(agentDiv);
+        });
+      })
+      .catch(error => console.error('Erreur lors de la récupération des agents de terrain :', error));
+  </script>
+</body>
+</html>

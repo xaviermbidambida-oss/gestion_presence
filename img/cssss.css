@@ -1,0 +1,140 @@
+Voici un code CSS professionnel et intégral pour votre système de gestion de présence :
+
+
+/* Styles Globaux */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f2f2f2;
+}
+
+/* En-tête et Navigation */
+
+header {
+  background-color: #333;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+nav li {
+  margin-right: 20px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #ccc;
+}
+
+/* Image Principale */
+
+#imagePrincipale {
+  background-image: url('images/WhatsApp Image 2024-07-17 à 13.39.09_0f9f640a.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+#imagePrincipale h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+#imagePrincipale h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.premierTrait {
+  width: 100px;
+  height: 2px;
+  background-color: #fff;
+  margin-bottom: 20px;
+}
+
+/* Formulaire */
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#bouton {
+  background-color: #333;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#bouton:hover {
+  background-color: #555;
+}
+
+/* Pied de page */
+
+footer {
+  background-color: #333;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  clear: both;
+}
+
+.pls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.aml {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cr7 {
+  margin-bottom: 10px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  #imagePrincipale {
+    height: 50vh;
+  }
+  nav ul {
+    flex-direction: column;
+  }
+  nav li {
+    margin-right: 0;
+  }
+}
+
+
+Ce code CSS utilise des sélecteurs de classe et des propriétés CSS pour styliser les éléments de votre page web. Il utilise également des médias queries pour adapter le design à des écrans plus petits.
+
+Notez que vous devrez ajuster les chemins des images et les couleurs pour qu'ils correspondent à vos besoins.

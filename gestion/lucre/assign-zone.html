@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attribuer une Zone - Administrateur de Service</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDHVbzVYbfbHxD6tY1UfmnfgonDHBt0t1U&callback=initMap" async defer></script>
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center mt-5">Attribuer une Zone de Collecte d'Informations</h2>
+    <form id="assignZoneForm" class="mt-4">
+      <div class="form-group">
+        <label for="agent">Choisir un Agent de Terrain</label>
+        <select class="form-control" id="agent">
+          <!-- Options seront ajoutées dynamiquement -->
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="zoneName">Nom de la Zone</label>
+        <input type="text" class="form-control" id="zoneName" placeholder="Saisir le nom de la zone">
+      </div>
+      <div id="map" style="height: 400px;" class="mt-4"></div>
+      <button type="submit" class="btn btn-primary btn-block mt-4">Attribuer la Zone</button>
+    </form>
+    <div class="text-center mt-4">
+      <p><a href="service-dashboard.html" class="btn btn-secondary mt-2">Retour</a></p>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assign-zone.js"></script>
+  <script>
+    let map;
+    let selectedZone;
+    let markers = [];
+
+    function initMap() {
+      map = new google.maps.Map(document.getElementById("map"), {
+        center: { lat: 7.3697, lng: 12.3547 }, // Centre du Cameroun
+        zoom: 7,
+      });
+
+      google.maps.event.addListener(map, 'click', function(event) {
+        addMarker(event.latLng);
+      });
+
+      fetch('get-agents.php')
+        .then(response => response.json())
+        .then(data => {
+          const agentSelect = document.getElementById('agent');
+          data.forEach(agent => {
+            const option = document.createElement('option');
+            option.value = agent.id;
+            option.textContent = `${agent.nom} ${agent.prenom}`;
+            agentSelect.appendChild(option);
+          });
+        });
+    }
+
+    function addMarker(location) {
+      clearMarkers();
+      const marker = new google.maps.Marker({
+        position: location,
+        map: map
+      });
+      markers.push(marker);
+      selectedZone = location;
+    }
+
+    function clearMarkers() {
+      markers.forEach(marker => marker.setMap(null));
+      markers = [];
+    }
+
+    document.getElementById('assignZoneForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const agentId = document.getElementById('agent').value;
+      const zone = selectedZone;
+      const zoneName = document.getElementById('zoneName').value;
+      const agentSelect = document.getElementById('agent');
+      const agentName = agentSelect.options[agentSelect.selectedIndex].text;
+
+      if (!zone) {
+        alert('Veuillez sélectionner une zone sur la carte.');
+        return;
+      }
+
+      if (!zoneName) {
+        alert('Veuillez saisir le nom de la zone.');
+        return;
+      }
+
+      const zoneData = {
+        lat: zone.lat(),
+        lng: zone.lng(),
+        nom_zone: zoneName,
+        agent_nom: agentName
+      };
+
+      fetch('assign-zone.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ agentId, zone: zoneData })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          alert('Zone attribuée avec succès');
+        } else {
+          alert('Erreur lors de l\'attribution de la zone');
+        }
+      });
+    });
+
+    document.getElementById('retourButton').addEventListener('click', function() {
+      window.location.href = 'service-dashboard.html';
+    });
+  </script>
+</body>
+</html>

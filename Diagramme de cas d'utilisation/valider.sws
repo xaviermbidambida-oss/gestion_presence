@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?PowerDesigner signature="Workspace" version="15.1.0.2850"?>
+<!-- Veuillez ne pas modifier ce fichier -->
+
+<Workspace>
+	<Local Expanded="Yes">
+		<Model Expanded="Yes" ID="{520EAD95-46B0-420D-850E-949703DD0F18}" Loaded="No" Name="valider une demande de conge" Type="{18112060-1A4B-11D1-83D9-444553540000}" URL="/gestion/Diagramme de cas d&#39;utilisation/valider une demande de conge.moo"/>
+		<Model Expanded="Yes" ID="{520EAD95-46B0-420D-850E-949703DD0F18}" Name="valider une demande de conge" Selected="Yes" Type="{18112060-1A4B-11D1-83D9-444553540000}" URL="/gestion/Diagramme de cas d&#39;utilisation/valider une demande de conge.moo"/>
+	</Local>
+	<BrowserModule Name="Référentiel"/>
+</Workspace>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="inscriptioncss.css">
+    <title>Inscription</title>
+</head>
+<body>
+ <form method="post" action="inscriptionphp.php">
+    <div class="container">
+        <h2>Inscription</h2>
+        <form action="inscription.php" method="POST">
+            <fieldset>
+                <legend>Informations obligatoires</legend>
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" required placeholder="ex:MBIDA"/><br><br>
+
+            <label for="prenom">Prénom :</label>
+            <input type="text" id="prenom" name="prenom" required placeholder="ex:Xavier"/><br></br>
+
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" required placeholder="xaviermbida9@gmail.com"/><br><br>
+
+            <label for="mot_de_passe">Mot de passe :</label>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" required placeholder="ex:01/01/2024@"/><br>
+           <P>
+            <label for="statut">Selectionnez votre statut :<br><br></label>
+            <select name="statut" id="statut">
+             <optgroup label="CAMTEL">
+              <option value="Employe">Employé</option>
+              <option value="Administrateur">Administrateur</option>
+              <option value="Super Administrateur">Super Administrateur</option>
+             </optgroup>
+            </select>
+            <fieldset>
+             <legend>Informations facultatives</legend>
+              <p>
+                <label for="commentaire">Avez-vous un commentaire ?</label><br>
+                <textarea name="commentaire" id="commentaire"></textarea><br>
+              </p> 
+              <p>
+            <button type="submit">S'inscrire</button>
+        </form>
+        <p  class="lien" >Si vous avez deja un compte cliquez ici pour vous <a href="connexion.html">Connecter</a></p>
+    </div>
+ </form>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'Accueil - Système de Gestion de Présence</title>
+    <link rel="stylesheet" href="SAcss.css">
+</head>
+<body>
+    <div class="container">
+        <form action="MDP.php"></form>
+        <h2>Bienvenue dans le Système de Gestion de Présence</h2>
+        <form method="POST">
+            <label for="password">Entrez le mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Accéder</button>
+        </div>
+        <script>
+            function authenticate() {
+                const password = document.getElementById('password').value;
+                const correctPassword = 'MBIDACAMTEL';
+                if (password !== correctPassword) {
+                    alert('Mot de passe incorrect');
+                    return false; // Empêche la soumission du formulaire
+                }
+                return true; // Autorise la soumission du formulaire
+            }
+        </script>
+        </form>
+    </div>
+</body>
+<body>
+    <div class="container">
+        <h2>Authentification</h2>
+        <form action="inscription.html" method="POST" onsubmit="return authenticate();">
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Se connecter</button>
+        </form>
+    </div>
+    <script>
+        function authenticate() {
+            const password = document.getElementById('password').value;
+            const correctPassword = 'MBIDACAMTEL';
+            if (password !== correctPassword) {
+                alert('Mot de passe incorrect');
+                return false; // Empêche la soumission du formulaire
+            }
+            return true; // Autorise la soumission du formulaire
+        }
+    </script>
+</body>
+</html>

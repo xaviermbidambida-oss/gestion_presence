@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMTEL - Tableau de Bord</title>
+    <link rel="stylesheet" href="solde.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tableau de Bord - CAMTEL</h1>
+
+        <h2>Consulter le solde de congés</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type de Congé</th>
+                    <th>Nombre de jours</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Congés Payés</td>
+                    <td id="paidLeaveBalance">25</td>
+                </tr>
+                <tr>
+                    <td>Congés Maladie</td>
+                    <td id="sickLeaveBalance">15</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="countdown">
+            <h3>Compte à rebours des congés</h3>
+            <p id="countdownMessage"></p>
+            <img src="xav.png" alt="xav" class="animated-logo"/>
+            <img src="xa.png" alt="xa" class="animated-logo"/>
+            <img src="2024.png" alt="2024" class="animated-logo"/>
+            <img src="dd.png" alt="dd" class="animated-logo"/>
+            <img src="logo_chari.png" alt="Logo Chari" class="animated-logo"/>
+            <img src="logo_quimi.png" alt="Logo Quimi" class="animated-logo"/>
+        </div>
+
+        <button onClick="extendLeave()">Etendre le congé</button>
+        <a href="auth.php?action=logout">Déconnexion</a>
+    </div>
+    <?php
+session_start();
+
+if (!isset($_SESSION['authenticated'])) {
+    header('Location: solde.html');
+    exit;
+}
+?>
+
+    <script src="solde.js"></script>
+    <script>
+        let leaveDays = 25; // Exemple de jours de congé
+        const countdownElement = document.getElementById('countdownMessage');
+
+        function updateCountdown() {
+            if (leaveDays > 0) {
+                leaveDays--;
+                countdownElement.innerHTML = Jours de congé restants: ${leaveDays};
+            } else {
+                countdownElement.innerHTML = "Aucun jour de congé restant!";
+            }
+        }
+
+        setInterval(updateCountdown, 86400000); // Mettre à jour chaque jour
+    </script>
+</body>
+</html>

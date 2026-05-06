@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Heures</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f3f4f6;
+      font-family: Arial, sans-serif;
+    }
+    .form-card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      background: #fff;
+    }
+    .navbar {
+      border-bottom: 2px solid #007bff;
+    }
+    .card-header {
+      background: linear-gradient(90deg, #007bff 0%, #6cb2eb 100%);
+      border-radius: 15px 15px 0 0;
+    }
+    h1 {
+      color: #343a40;
+      font-weight: 700;
+    }
+    .btn-primary {
+      border-radius: 25px;
+      transition: background-color 0.3s;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+    .form-control {
+      border-radius: 25px;
+    }
+    .form-group label {
+      font-weight: bold;
+    }
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="2.html">Accueil</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="contact.php">Contact</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Gestion des Heures ⏰</h1>    <a href="TA.html" class="btn btn-primary btn-back">Retour</a><br>
+
+  <div class="card form-card">
+    <div class="card-header">
+      <h5 class="mb-0 text-white">Formulaire d'Enregistrement</h5>
+    </div>
+    <form action="enregistrer_heures.php" method="post" class="p-4">
+      <div class="form-group">
+        <label for="matricule">Matricule:</label>
+        <input type="text" class="form-control" id="matricule" name="matricule" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="nom">Nom:</label>
+        <input type="text" class="form-control" id="nom" name="nom" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="date">Date:</label>
+        <input type="date" class="form-control" id="date" name="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="heure_debut">Heure de Début:</label>
+        <input type="time" class="form-control" id="heure_debut" name="heure_debut" required>
+      </div>
+
+      <div class="form-group">
+        <label for="heure_fin">Heure de Fin:</label>
+        <input type="time" class="form-control" id="heure_fin" name="heure_fin" required>
+      </div>
+
+      <div class="form-group">
+        <label for="duree_pause">Durée de Pause:</label>
+        <input type="time" class="form-control" id="duree_pause" name="duree_pause" required>
+      </div>
+
+      <div class="form-group">
+        <label for="duree_deplacement">Durée de Déplacement:</label>
+        <input type="time" class="form-control" id="duree_deplacement" name="duree_deplacement" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Soumettre</button>
+    </form>
+  </div>
+  <div id="message" class="mt-3"></div>
+
+  <div class="footer">
+    &copy; 2024 Gestion des Heures. Tous droits réservés.
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

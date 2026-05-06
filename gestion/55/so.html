@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Gestion de Présence - CAMTEL</title>
+    <link rel="stylesheet" href="so.css">
+    
+<body>
+
+    <div id="mainSection" style="display: none;">
+        <h2>Bienvenue dans le système de gestion de congés de CAMTEL</h2>
+        <div id="slideshow">
+            <div class="slide">Consultez votre solde de congés payés.</div>
+            <div class="slide">Consultez votre solde de congés maladie.</div>
+            <div class="slide">Déposez une demande de congé.</div>
+            <div class="slide">Les congés sont importants pour votre bien-être!</div>
+            <div class="slide">Respectez vos jours de congé restants.</div>
+            <div class="slide">Utilisez vos congés de manière responsable.</div>
+            <div class="slide">Les congés non pris ne sont pas reportés!</div>
+            <div class="slide">Pour toute question, contactez l'administration.</div>
+        </div>
+        <div class="logo-container">
+            <img src="xa.jpg" alt="Logo Xav" class="animated-logo">
+            <img src="xavier.jpg" alt="Logo Xavier" class="animated-logo">
+            <img src="2024.jpg" alt="Logo Audrey" class="animated-logo">
+            <img src="alb.jpg" alt="Logo Mimi" class="animated-logo">
+            <img src="albert.jpg" alt="Logo Chari" class="animated-logo">
+            <img src="xav.jpg" alt="Logo Quimi" class="animated-logo">
+        </div>
+    
+        <button onclick="showRequestForm()">Faire une Demande de Congé</button>
+    
+        <div id="requestForm">
+            <h3>Formulaire de Demande de Congé</h3>
+            <input type="text" id="requestName" placeholder="Votre nom" required>
+            <input type="number" id="daysRequested" placeholder="Jours demandés" required min="1">
+            <button onclick="submitRequest()">Soumettre la Demande</button>
+            <div id="requestMessage" class="message"></div>
+        </div>
+    </div>
+    
+        <script src="solde.js"></script>
+    </body>
+</head>
+        <h3>Consulter le solde de congés :</h3>
+        <div>
+            <button onclick="showLeaveBalance('payés')">Solde Congés Payés</button>
+            <button onclick="showLeaveBalance('maladie')">Solde Congés Maladies</button>
+        </div>
+        
+        <div id="leaveBalance" style="display: none;">
+            <p id="balanceInfo"></p>
+        </div>
+
+        <h3>Demande de Congé</h3>
+        <form id="leaveRequestForm" onsubmit="submitRequest(event)">
+            <label for="leaveDays">Nombre de jours de congé :</label>
+            <input type="number" id="leaveDays" required>
+            <button type="submit">Soumettre la demande</button>
+        </form>
+        <p id="requestMessage"></p>
+        
+        <div id="countdown" style="display:none;">
+           <p>Pour votre demande de congé : <span id="countdownDays"></span> jours restants.</p>
+        </div>
+    </div>
+
+    <script src="so.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentification Super Administrateur</title>
+    <link rel="stylesheet" href="conge.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Authentification Administrateur</h2>
+        <form action="Admintab.html" method="POST" onsubmit="return authenticate();">
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Se connecter</button>
+        </form>
+    </div>
+    <script>
+        function authenticate() {
+            const password = document.getElementById('password').value;
+            const correctPassword = 'Admin';
+            if (password !== correctPassword) {
+                alert('Mot de passe incorrect');
+                return false; // Empêche la soumission du formulaire
+            }
+            return true; // Autorise la soumission du formulaire
+        }
+    </script>
+</body>
+</html>

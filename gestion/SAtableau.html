@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord du Super Administrateur</title>
+    
+    <!-- Bootstrap & Animate.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background-color: #007bff;
+            padding: 15px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        .navbar-brand img {
+            width: 40px;
+            margin-right: 10px;
+        }
+        .btn-back {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-right: 15px;
+            transition: background-color 0.3s ease;
+        }
+        .btn-back:hover {
+            background-color: #218838;
+        }
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-left: 15px;
+            transition: background-color 0.3s ease;
+        }
+        .btn-logout:hover {
+            background-color: #c82333;
+        }
+        .menu-dropdown {
+            background: #ffeb3b; /* Vert citron */
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .dropdown-menu {
+            background-color: #ffeb3b;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .dropdown-item {
+            background-color: #ffffff;
+            color: #333;
+            font-weight: bold;
+            padding: 12px 20px;
+            transition: background-color 0.3s ease;
+            border-radius: 5px;
+        }
+        .dropdown-item:hover {
+            background-color: #f0f0f0;
+        }
+        .dropdown-toggle {
+            background-color: #ffeb3b;
+            color: #333;
+            border: none;
+            box-shadow: none;
+        }
+        .dropdown-toggle:hover {
+            background-color: #f0e68c;
+        }
+        .dashboard {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 80px;
+            flex-grow: 1;
+            animation: slideInUp 1s ease-out;
+        }
+        .card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        /* Animation pour faire descendre la section */
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Animation de couleur de bienvenue */
+        .welcome-message {
+            font-size: 4rem;
+            font-weight: bold;
+            display: inline-block;
+            animation: colorChange 6s infinite, slideIn 1s ease-out;
+        }
+
+        /* Change les couleurs de chaque mot avec des délais différents */
+        @keyframes colorChange {
+            0% { color: #ff5733; }
+            25% { color: #33c1ff; }
+            50% { color: #33ff57; }
+            75% { color: #ff33a6; }
+            100% { color: #f1c40f; }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .message {
+            display: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .message-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Animation de l'affichage des messages */
+        .message-show {
+            animation: fadeInMessage 1s ease-out;
+        }
+
+        @keyframes fadeInMessage {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid d-flex justify-content-start align-items-center">
+            <a class="navbar-brand" href="#">
+                <img src="xav.jpg" alt="Logo CAMTEL"> CAMTEL
+            </a>
+            <a href="connexion.html" class="btn btn-back">Retour</a>
+            <a href="2.html" class="btn btn-logout">Déconnexion</a>
+            <div class="dropdown ms-3">
+                <button class="btn btn-light dropdown-toggle" type="button" id="menuDropdown" data-bs-toggle="dropdown">
+                    ☰ Menu
+                </button>
+                <ul class="dropdown-menu menu-dropdown" aria-labelledby="menuDropdown">
+                    <li><a class="dropdown-item" href="enregistrement.html">⏱ Enregistrement des Heures</a></li>
+                    <li><a class="dropdown-item" href="demandeconge.html">🗓 Demande de congé</a></li>
+                    <li><a class="dropdown-item" href="horaire.html">⏰ Consulter les horaires</a></li>
+                    <li><a class="dropdown-item" href="gale.php">📂 Accéder à la Galerie</a></li>
+                    <li><a class="dropdown-item" href="ajout_stagiaire.php">🤵 Gestion stagiaire</a></li>
+                    <li><a class="dropdown-item" href="comptes_bloques.html">🚫 Comptes Bloqués</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 flex-grow-1">
+        <div class="dashboard text-center animate__animated animate__fadeInUp">
+            <h2>Tableau de Bord du Super Administrateur 👑</h2>
+            <p class="text-muted">Bienvenue dans votre tableau de bord. Utilisez les options ci-dessus pour naviguer.</p>
+            
+            <!-- Message de bienvenue -->
+            <div class="welcome-message">
+                Bienvenue dans votre tableau de bord, <span style="color:#ff5733;">Super</span> <span style="color:#33c1ff;">Administrateur</span> !
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card bg-success text-white text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Liste des Congés</h5>
+                            <p class="card-text">Générez la liste des congés des employés.</p>
+                            <a href="listeDC.php" class="btn btn-light">Générer</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-danger text-white text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Liste des Employés</h5>
+                            <p class="card-text">Générez la liste des employés.</p>
+                            <a href="employe.php" class="btn btn-light">Générer</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-white text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Rapport des Heures</h5>
+                            <p class="card-text">Générez le rapport des heures travaillées.</p>
+                            <a href="listeHT.php" class="btn btn-light">Générer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="message-container">
+                <div class="message message-1">Accédez à la gestion des congés des employés.</div>
+                <div class="message message-2">Consultez les demandes de congé récentes.</div>
+                <div class="message message-3">Gérez les horaires de travail facilement.</div>
+                <div class="message message-4">Visualisez les rapports des heures travaillées.</div>
+                <div class="message message-5">Téléchargez les documents importants.</div>
+                <div class="message message-6">Consultez la galerie pour plus d'informations.</div>
+                <div class="message message-7">Surveillez les comptes bloqués pour sécurité.</div>
+                <div class="message message-8">Accédez à la gestion des stagiaires.</div>
+                <div class="message message-9">Vérifiez les informations des employés en temps réel.</div>
+                <div class="message message-10">Consultez les rapports des heures de travail.</div>
+                <div class="message message-11">Accédez à la gestion des comptes bloqués.</div>
+                <div class="message message-12">Gardez un œil sur les heures de travail.</div>
+                <div class="message message-13">Consultez les rapports à tout moment.</div>
+                <div class="message message-14">N'oubliez pas de vérifier les demandes récentes.</div>
+                <div class="message message-15">Le suivi des congés n'a jamais été aussi simple.</div>
+                <div class="message message-16">Le planning des employés est à jour.</div>
+                <div class="message message-17">Gérez la base de données des employés efficacement.</div>
+                <div class="message message-18">Assurez-vous que les horaires de travail sont respectés.</div>
+                <div class="message message-19">Réalisez un suivi précis des congés.</div>
+                <div class="message message-20">Consultez les documents relatifs aux congés des employés.</div>
+                <div class="message message-21">Les rapports sont prêts pour consultation.</div>
+                <div class="message message-22">L'accès à la galerie est sécurisé.</div>
+                <div class="message message-23">Suivez les performances des employés.</div>
+                <div class="message message-24">Le rapport des heures est mis à jour automatiquement.</div>
+                <div class="message message-25">Téléchargez les derniers rapports ici.</div>
+                <div class="message message-26">Vérifiez les informations des employés régulièrement.</div>
+                <div class="message message-27">L'accès aux dossiers confidentiels est limité.</div>
+                <div class="message message-28">Consultez les horaires et ajustez-les si nécessaire.</div>
+                <div class="message message-29">Vérifiez les dates de congé des employés pour éviter les conflits.</div>
+                <div class="message message-30">Vous avez accès à toutes les données des employés.</div>
+                <div class="message message-31">Les employés doivent valider leurs horaires chaque mois.</div>
+                <div class="message message-32">Les congés doivent être validés par les responsables avant l'approbation.</div>
+                <div class="message message-33">Gardez une trace de tous les congés des employés.</div>
+                <div class="message message-34">Tous les documents sont prêts pour être téléchargés.</div>
+                <div class="message message-35">Les rapports d'heures peuvent être consultés à tout moment.</div>
+                <div class="message message-36">N'oubliez pas de vérifier les congés en cours.</div>
+                <div class="message message-37">Les stagiaires doivent remplir leurs informations de présence.</div>
+                <div class="message message-38">Vérifiez les heures supplémentaires effectuées par les employés.</div>
+                <div class="message message-39">Consultez les statistiques de présence des employés.</div>
+                <div class="message message-40">Gardez à l'esprit les périodes de congé pour chaque employé.</div>
+                <div class="message message-41">L'outil de gestion des congés est disponible ici.</div>
+                <div class="message message-42">Les horaires des stagiaires doivent être approuvés avant validation.</div>
+                <div class="message message-43">Vérifiez les demandes de congé en attente.</div>
+                <div class="message message-44">Vous avez accès à toutes les informations administratives.</div>
+                <div class="message message-45">Assurez-vous que tous les employés remplissent leurs heures de travail.</div>
+                <div class="message message-46">Les employés doivent soumettre leurs demandes de congé avant la date limite.</div>
+                <div class="message message-47">Vérifiez les demandes de congé des employés avant de les approuver.</div>
+                <div class="message message-48">L'outil de suivi des congés est mis à jour quotidiennement.</div>
+                <div class="message message-49">Vous pouvez accéder à tous les rapports à partir de la page principale.</div>
+                <div class="message message-50">Les données des employés sont sécurisées et accessibles uniquement aux administrateurs.</div>
+                <div class="message message-51">Les congés doivent être validés par les supérieurs avant d'être finalisés.</div>
+                <div class="message message-52">Les employés doivent indiquer leurs dates de congé dès que possible.</div>
+                <div class="message message-53">Les informations relatives aux stagiaires sont à jour.</div>
+                <div class="message message-54">Vérifiez que tous les rapports de travail sont corrects et complets.</div>
+                <div class="message message-55">Les employés peuvent soumettre des demandes de congé à tout moment.</div>
+                <div class="message message-56">Les comptes bloqués sont suivis par la direction.</div>
+                <div class="message message-57">Le suivi des heures supplémentaires est essentiel pour l'équilibre des congés.</div>
+                <div class="message message-58">Les demandes de congé doivent être soumises 3 jours à l'avance.</div>
+                <div class="message message-59">Accédez à la gestion des stagiaires à tout moment.</div>
+                <div class="message message-60">Vérifiez si des employés sont en congé aujourd'hui.</div>
+                <div class="message message-61">Le système de gestion des congés est conçu pour faciliter les demandes.</div>
+                <div class="message message-62">Les rapports d'heures peuvent être consultés par les responsables.</div>
+                <div class="message message-63">Les employés doivent remplir leur fiche de présence chaque mois.</div>
+                <div class="message message-64">Les stagiaires doivent soumettre leur rapport de stage à la fin de chaque mois.</div>
+                <div class="message message-65">Les responsables valident les demandes de congé avant leur approbation.</div>
+                <div class="message message-66">Les employés doivent respecter la procédure de demande de congé.</div>
+                <div class="message message-67">Vérifiez les heures de travail effectuées par chaque employé.</div>
+                <div class="message message-68">Les demandes de congé doivent être traitées avec soin.</div>
+                <div class="message message-69">Le suivi des stagiaires est important pour leur intégration.</div>
+                <div class="message message-70">Les employés doivent soumettre leur temps de travail à la fin de chaque semaine.</div>
+                <div class="message message-71">Les congés doivent être planifiés à l'avance pour éviter les conflits.</div>
+                <div class="message message-72">Accédez à la liste complète des employés à tout moment.</div>
+                <div class="message message-73">Les stagiaires doivent signaler toute absence dans les plus brefs délais.</div>
+                <div class="message message-74">Les employés doivent respecter les horaires de travail définis.</div>
+                <div class="message message-75">Les congés doivent être demandés au moins 48 heures à l'avance.</div>
+                <div class="message message-76">Les responsables doivent approuver toutes les demandes de congé avant la validation.</div>
+                <div class="message message-77">Le tableau de bord vous permet de suivre facilement l'état des demandes de congé.</div>
+                <div class="message message-78">Les employés doivent soumettre leurs horaires de travail pour validation.</div>
+                <div class="message message-79">L'accès aux dossiers des employés est réservé aux administrateurs.</div>
+                <div class="message message-80">Le suivi des congés des employés est mis à jour régulièrement.</div>
+                <div class="message message-81">Les employés doivent suivre la procédure de demande de congé.</div>
+                <div class="message message-82">Vérifiez les dates de retour des employés après leur congé.</div>
+                <div class="message message-83">Les responsables doivent valider tous les congés avant leur approbation.</div>
+                <div class="message message-84">Les stagiaires doivent soumettre leurs rapports de stage chaque mois.</div>
+                <div class="message message-85">Les employés doivent respecter les politiques de gestion des congés.</div>
+                <div class="message message-86">Les informations des employés sont protégées par des mesures de sécurité avancées.</div>
+                <div class="message message-87">Le suivi des heures supplémentaires doit être mis à jour régulièrement.</div>
+                <div class="message message-88">Les demandes de congé doivent être soumises en respectant les délais.</div>
+                <div class="message message-89">Accédez aux informations des employés pour un suivi précis.</div>
+                <div class="message message-90">Les responsables doivent approuver toutes les demandes de congé avant leur validation.</div>
+                <div class="message message-91">Les employés doivent remplir leur fiche de présence à la fin de chaque mois.</div>
+                <div class="message message-92">Les stagiaires doivent respecter le planning établi pour leur stage.</div>
+                <div class="message message-93">Les responsables doivent approuver les demandes de congé dans les délais.</div>
+                <div class="message message-94">Le suivi des heures travaillées est essentiel pour la gestion des congés.</div>
+                <div class="message message-95">Les employés doivent respecter les horaires de travail pendant leur présence.</div>
+                <div class="message message-96">Les demandes de congé doivent être enregistrées dans le système en temps réel.</div>
+                <div class="message message-97">Accédez à la liste des employés et de leurs horaires ici.</div>
+                <div class="message message-98">Les responsables doivent valider les demandes de congé de leurs employés.</div>
+                <div class="message message-99">Les congés sont approuvés une fois validés par les responsables.</div>
+                <div class="message message-100">Le suivi des congés est accessible à tout moment.</div>
+                <div class="message message-451">Message 451 : Surveillez les heures supplémentaires de vos employés.</div>
+            <div class="message message-452">Gérez les demandes de formation facilement.</div>
+            <div class="message message-453">Visualisez les absences de vos employés en temps réel.</div>
+            <div class="message message-454">Gérez les affectations de projets pour chaque département.</div>
+            <div class="message message-455">Suivez les performances des stagiaires et leurs évolutions.</div>
+            <div class="message message-456">Suivi des retards dans les horaires de travail.</div>
+            <div class="message message-457">Gérez les réunions de vos équipes directement depuis l'interface.</div>
+            <div class="message message-458">Planifiez les congés annuels des employés efficacement.</div>
+            <div class="message message-459">Gérez les heures de travail flexibles des employés.</div>
+            <div class="message message-460">Créez des rapports personnalisés pour chaque employé.</div>
+            <div class="message message-461">Suivi des évaluations des employés par leurs responsables.</div>
+            <div class="message message-462">Gérez les périodes de vacances pour chaque équipe.</div>
+            <div class="message message-463">Optimisez l’affichage des horaires de travail selon les besoins.</div>
+            <div class="message message-464">Suivi de la productivité des stagiaires et des employés.</div>
+            <div class="message message-465">Analysez les absences en fonction des périodes de l'année.</div>
+            <div class="message message-466">Assurez-vous de la conformité des heures de travail avec les réglementations.</div>
+            <div class="message message-467">Gestion des congés pour les jours fériés ou spéciaux.</div>
+            <div class="message message-468">Définissez des rappels pour la gestion des congés et des absences.</div>
+            <div class="message message-469">Planification des horaires de travail des stagiaires.</div>
+            <div class="message message-470">Suivi de la performance des stagiaires sur des projets spécifiques.</div>
+            <div class="message message-471">Accédez aux informations relatives à la formation des employés.</div>
+            <div class="message message-472">Gérer les rendez-vous et réunions d'équipe en temps réel.</div>
+            <div class="message message-473">Créez des alertes pour suivre les congés et absences.</div>
+            <div class="message message-474">Planifiez les événements d'entreprise et leurs horaires.</div>
+            <div class="message message-475">Gérez l'intégration des nouveaux employés et stagiaires.</div>
+            <div class="message message-476">Évaluez la satisfaction des employés avec des sondages réguliers.</div>
+            <div class="message message-477">Optimisez la gestion du temps pour chaque employé.</div>
+            <div class="message message-478">Suivez l'utilisation des outils de l'entreprise par les employés.</div>
+            <div class="message message-479">Gérez les absences imprévues et les retards de manière flexible.</div>
+            <div class="message message-480">Utilisez des filtres pour trier les données des employés par département.</div>
+            <div class="message message-481">Créez des calendriers pour suivre les événements et les réunions.</div>
+            <div class="message message-482">Ajoutez des notes personnelles sur les performances des employés.</div>
+            <div class="message message-483">Gérez les remplacements d'employés lors de congés ou absences.</div>
+            <div class="message message-484">Suivez les progrès des stagiaires et définissez des objectifs pour eux.</div>
+            <div class="message message-485">Ajoutez des points de contrôle pour suivre la gestion des horaires.</div>
+            <div class="message message-486">Effectuez un suivi de l’utilisation des heures supplémentaires par chaque employé.</div>
+            <div class="message message-487">Organisez des événements d'entreprise à l'échelle départementale.</div>
+            <div class="message message-488">Créez des groupes d’employés pour une gestion simplifiée des horaires.</div>
+            <div class="message message-489">Suivez les absences pour des raisons de santé ou autres circonstances.</div>
+            <div class="message message-490">Générez des rapports sur la performance et la productivité de l'équipe.</div>
+            <div class="message message-491">Personnalisez les horaires de travail selon les besoins de chaque employé.</div>
+            <div class="message message-492">Suivez les congés maternité et paternité des employés.</div>
+            <div class="message message-493">Gérez les rapports de fin de mois pour les employés et les managers.</div>
+            <div class="message message-494">Assurez-vous que toutes les demandes de congé sont bien approuvées.</div>
+            <div class="message message-495">Organisez des activités de team-building pour renforcer la cohésion.</div>
+            <div class="message message-496">Créez des sessions de formation pour le développement des employés.</div>
+            <div class="message message-497">Utilisez des tableaux de bord pour visualiser les progrès des employés.</div>
+            <div class="message message-498">Gérez les tâches administratives liées à la gestion des congés.</div>
+            <div class="message message-499">Consultez les rapports mensuels pour évaluer la charge de travail des employés.</div>
+            <div class="message message-500">Suivez les absences et les retards en temps réel avec des notifications instantanées.</div>
+            
+            </div>
+            
+            </div>
+            </div>
+    <footer class="footer">
+        <p>&copy; 2025 Super Administrateur. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+ // Fonction pour activer la voix féminine
+const synth = window.speechSynthesis;
+const voices = synth.getVoices();
+
+// Choisir la voix féminine
+let voice = voices.find(v => v.name.includes("Google UK English Female"));
+if (!voice) {
+    voice = voices[0]; // fallback to default if not found
+}
+
+// Initialisation des messages
+let currentMessageIndex = 0;
+const messages = document.querySelectorAll('.message');
+
+// Fonction pour lire un message
+function speakMessage(message) {
+    const msg = new SpeechSynthesisUtterance(message);
+    msg.voice = voice;
+
+    // Quand un message est fini, lire le suivant
+    msg.onend = function() {
+        currentMessageIndex++;
+        if (currentMessageIndex < messages.length) {
+            speakMessage(messages[currentMessageIndex].innerText);
+        }
+    };
+
+    // Démarrer la lecture du message
+    synth.speak(msg);
+}
+
+// Démarrer la lecture continue des messages
+function startReadingMessages() {
+    if (messages.length > 0) {
+        speakMessage(messages[currentMessageIndex].innerText);
+    }
+}
+
+// Lancer la lecture des messages à la première page
+startReadingMessages();
+
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

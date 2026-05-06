@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><strong><em>Gestion de Présence</em></strong></title>
+    <link rel="stylesheet" href="css.css">
+    <script src="code javascript de presence.js"></script>
+    <a href="connect.php"></a>
+</head>
+<body>
+    <form action="connection php.php"
+    <div class="arriere-plan"></div>
+    <div class="container">
+        <h1><strong><em>Gestion de Présence</em></strong></h1>
+
+        <!-- Section d'enregistrement d'heure -->
+        <div id="time-entry">
+            <h2>Enregistrement des heures</h2>
+            <form id="time-form" onsubmit="return enregistrerHeures();">
+                <label for="employeID">ID de l'Employé :</label>
+                <input type="number" id="employeID" required>
+
+                <label for="date">Date :</label>
+                <input type="date" id="date" required>
+
+                <label for="heureDebut">Heure de Début :</label>
+                <input type="time" id="heureDebut" required>
+
+                <label for="heureFin">Heure de Fin :</label>
+                <input type="time" id="heureFin" required>
+
+                <button type="submit">Enregistrer Heures</button>
+            </form>
+            <div id="time-message" class="message"></div>
+        </div>
+
+        <!-- Section de demande de congé -->
+        <div id="leave-request">
+            <h2>Demande de Congé</h2>
+            <form id="leave-form" onsubmit="return demanderConge();">
+                <label for="employeLeaveID">ID de l'Employé :</label>
+                <input type="number" id="employeLeaveID" required>
+
+                <label for="typeConge">Type de Congé :</label>
+                <select id="typeConge" required>
+                    <option value="maladie">Maladie</option>
+                    <option value="vacances">Vacances</option>
+                    <option value="formation">Formation</option>
+                    <option value="autre">Autre</option>
+                </select>
+
+                <label for="dateDebut">Date de Début :</label>
+                <input type="date" id="dateDebut" required>
+
+                <label for="dateFin">Date de Fin :</label>
+                <input type="date" id="dateFin" required>
+
+                <button type="submit">Demander Congé</button>
+            </form>
+            
+
+            <div id="leave-message" class="message"></div>
+        </div>
+
+        <!-- Section d'affichage des horaires -->
+        <div id="schedule-view">
+            <h2>Consulter les Horaires</h2>
+            <button onclick="consulterPlanning();">Afficher Planning</button>
+            <div id="schedule-output"></div>
+        </div>
+
+        <!-- Section de gestion des employés -->
+        <div id="employee-management">
+            <h2>Gestion des Employés</h2>
+            <form id="employee-form" onsubmit="return ajouterEmploye();">
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom" required>
+
+                <label for="prenom">Prénom :</label>
+                <input type="text" id="prenom" required>
+
+                <label for="departement">Département :</label>
+                <input type="text" id="departement" required>
+
+                <label for="poste">Poste :</label>
+                <input type="text" id="poste" required>
+
+                <label for="salaire">Salaire :</label>
+                <input type="number" id="salaire" required>
+
+                <button type="submit">Ajouter Employé</button>
+            </form>
+            <div id="employee-message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="code javascript de presence.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

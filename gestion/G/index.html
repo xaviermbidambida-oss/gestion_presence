@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Page d'accueil</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #f0f8ff; /* Bleu ciel */
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #00FF00; /* Vert citron */
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .logo {
+            width: 100px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .nav {
+            justify-content: center;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-size: 1.1rem;
+            margin: 0 20px;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .nav-link:nth-child(1):hover {
+            background-color: green; /* Accueil */
+            animation: colorChangeGreen 2s infinite alternate;
+        }
+
+        .nav-link:nth-child(2):hover {
+            background-color: red; /* Inscription */
+            animation: colorChangeRed 2s infinite alternate;
+        }
+
+        .nav-link:nth-child(3):hover {
+            background-color: yellow; /* Connexion */
+            animation: colorChangeYellow 2s infinite alternate;
+        }
+
+        @keyframes colorChangeGreen {
+            0% { background-color: green; }
+            50% { background-color: darkgreen; }
+            100% { background-color: lightgreen; }
+        }
+
+        @keyframes colorChangeRed {
+            0% { background-color: red; }
+            50% { background-color: darkred; }
+            100% { background-color: lightcoral; }
+        }
+
+        @keyframes colorChangeYellow {
+            0% { background-color: yellow; }
+            50% { background-color: goldenrod; }
+            100% { background-color: lightyellow; }
+        }
+
+        section.container {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #0066cc; /* Bleu */
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            margin: 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #4caf50; /* Vert */
+            border-color: #4caf50;
+        }
+
+        .btn-secondary {
+            background-color: #ff6347; /* Tomate */
+            border-color: #ff6347;
+        }
+
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e53e34;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Styles pour le diaporama */
+        .carousel-inner {
+            text-align: center;
+        }
+
+        .carousel-item {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.6); /* Fond semi-transparent pour améliorer la lisibilité */
+            padding: 100px 20px;
+        }
+
+        .carousel-item h3 {
+            color: white;
+            font-size: 2.2rem;
+            margin: 0;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: #ff6347; /* Couleur pour les flèches */
+        }
+
+        /* Animation du texte */
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .carousel-item {
+            animation: slideIn 3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header class="container">
+        <img src="xav.jpg" alt="Logo" class="logo">
+        <h1>Bienvenue sur la plateforme de gestion de documents</h1>
+        <nav>
+            <ul class="nav">
+                <li class="nav-item"><a class="nav-link" href="inde"></a></li>
+                <li class="nav-item"><a class="nav-link" href="Inscription"></a></li>
+                <li class="nav-item"><a class="nav-link" href="connexion"></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Diaporama avec messages -->
+    <div id="messageCarousel" class="carousel slide" data-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <h3>Bienvenue dans notre espace sécurisé pour vos documents !</h3>
+            </div>
+            <div class="carousel-item">
+                <h3>Gérez, consultez et téléchargez vos documents en toute simplicité.</h3>
+            </div>
+            <div class="carousel-item">
+                <h3>Inscrivez-vous et accédez à toutes les fonctionnalités exclusives.</h3>
+            </div>
+            <div class="carousel-item">
+                <h3>Nous mettons à jour régulièrement pour vous offrir le meilleur service.</h3>
+            </div>
+            <div class="carousel-item">
+                <h3>Vous avez une question ? Contactez notre support 24/7.</h3>
+            </div>
+            <div class="carousel-item">
+                <h3>Des outils intuitifs pour une gestion optimale de vos documents.</h3>
+            </div>
+            <div class="carousel-item">
+                <h3>Profitez d'un espace de stockage sécurisé pour tous vos fichiers.</h3>
+            </div>
+            <div class="carousel-item">
+                <h3>Rejoignez-nous et faites partie de notre communauté.</h3>
+            </div>
+            <div class="carousel-item">
+                <h3>Explorez toutes les fonctionnalités de la plateforme dès maintenant !</h3>
+            </div>
+            <div class="carousel-item">
+                <h3>Notre équipe est là pour vous aider à chaque étape de votre projet.</h3>
+            </div>
+        </div>
+        <a class="carousel-control-prev" href="#messageCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Précédent</span>
+        </a>
+        <a class="carousel-control-next" href="#messageCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Suivant</span>
+        </a>
+    </div>
+
+    <section class="container">
+        <h2>Présentation de la plateforme</h2>
+        <p>Cette plateforme vous permet de gérer vos documents en ligne, de les consulter et de les télécharger, tout en garantissant une sécurité optimale.</p>
+        <a href="inscription.html" class="btn btn-primary">Inscription</a>
+        <a href="connexion.html" class="btn btn-secondary">Connexion</a>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

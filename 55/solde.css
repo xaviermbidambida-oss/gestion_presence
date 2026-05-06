@@ -1,0 +1,57 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+#authSection, #mainSection {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+input, button {
+    margin: 10px 0;
+    padding: 10px;
+    width: 100%;
+}
+
+.slide {
+    display: none;
+    font-size: 5px;
+    padding: 5px;
+    animation: fade 1s;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.active {
+    display: block;
+}
+
+h2, h3 {
+    color: #2E86C1;
+}
+
+#countdown {
+    color: #FF5733;
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}
+
+#requestForm {
+    display: none; /* Cacher le formulaire de demande par défaut */
+    margin-top: 20px;
+}

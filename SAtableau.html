@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord du Super Administrateur</title>
+    
+    <!-- Bootstrap & Animate.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            min-height: 100vh;
+            color: #333;
+        }
+        .navbar {
+            background-color: #007bff;
+            padding: 15px;
+        }
+        .navbar a {
+            color: white !important;
+        }
+        .btn-back {
+            background-color: #28a745;
+            color: white;
+            margin-right: 10px;
+        }
+        .btn-back:hover {
+            background-color: #218838;
+        }
+        .menu-dropdown {
+            background: #007bff;
+            border-radius: 5px;
+        }
+        .dropdown-item {
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .dropdown-item:nth-child(1) { background: #17a2b8; }
+        .dropdown-item:nth-child(2) { background: #ffc107; }
+        .dropdown-item:nth-child(3) { background: #dc3545; }
+        .dropdown-item:nth-child(4) { background: #6610f2; }
+        .dropdown-item:nth-child(5) { background: #fd7e14; }
+        .dropdown-item:nth-child(6) { background: #6f42c1; }
+        .dropdown-item:hover {
+            filter: brightness(1.2);
+        }
+        .dashboard {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        .card {
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid d-flex align-items-center">
+            <a class="navbar-brand me-3" href="#">CAMTEL</a>
+            <a href="connexion.html" class="btn btn-back">Retour</a>
+            <div class="dropdown ms-3">
+                <button class="btn btn-light dropdown-toggle" type="button" id="menuDropdown" data-bs-toggle="dropdown">
+                    ☰ Menu
+                </button>
+                <ul class="dropdown-menu menu-dropdown" aria-labelledby="menuDropdown">
+                    <li><a class="dropdown-item" href="enregistrement.html">⏱ Enregistrement des Heures</a></li>
+                    <li><a class="dropdown-item" href="demandeconge.html">🗓 Demande de congé</a></li>
+                    <li><a class="dropdown-item" href="horaire.html">⏰ Consulter les horaires</a></li>
+                    <li><a class="dropdown-item" href="gale.php">📂 Accéder à la Galerie</a></li>
+                    <li><a class="dropdown-item" href="ajout_stagiaire.php">🤵 Gestion stagiaire</a></li>
+                    <li><a class="dropdown-item" href="comptes_bloques.html">🚫 Comptes Bloqués</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <div class="dashboard text-center animate__animated animate__fadeInUp">
+            <h2>Tableau de Bord du Super Administrateur 👑</h2>
+            <p class="text-muted">Bienvenue dans votre tableau de bord. Utilisez les options ci-dessus pour naviguer.</p>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card bg-success text-white text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Liste des Congés</h5>
+                            <p class="card-text">Générez la liste des congés des employés.</p>
+                            <a href="listeDC.php" class="btn btn-light">Générer</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-danger text-white text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Liste des Employés</h5>
+                            <p class="card-text">Générez la liste des employés.</p>
+                            <a href="employe.php" class="btn btn-light">Générer</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-white text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Rapport des Heures</h5>
+                            <p class="card-text">Générez le rapport des heures travaillées.</p>
+                            <a href="listeHT.php" class="btn btn-light">Générer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <small>&copy; 2024 CAMTEL. Tous droits réservés.</small>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

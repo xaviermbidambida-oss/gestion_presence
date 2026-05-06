@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeux et Emploi du Temps</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <script>
+        // Appeler la fonction pour afficher les jeux au début
+        displayGames();
+    </script>
+
+    <button class="btn btn-success" onclick="lancerJeu('escapeGame')">Jouer</button>
+    <div id="emploi-du-temps-table" class="table-responsive"></div>
+    <div id="horaire-message"></div>
+    <div id="menu-table" class="table-responsive"></div>
+    <div id="jeu-message"></div>
+
+    <script>
+        const emploiDuTemps = [
+            { heure: "08h00", activite: "Planifier une visite", responsable: "Alice", lieu: "Salle 1" },
+            { heure: "10h00", activite: "Préparer une réunion", responsable: "Bob", lieu: "Salle 2" },
+            { heure: "12h00", activite: "Lunch Break", responsable: "Tous", lieu: "Cafétéria" },
+            { heure: "14h00", activite: "Planifier une livraison", responsable: "Charlie", lieu: "Entrepôt" },
+            { heure: "15h30", activite: "Demander un rendez-vous", responsable: "David", lieu: "Bureau 3" },
+        ];
+
+        function lancerJeu(jeu) {
+            alert(`Lancer le jeu: ${jeu}! 🎉`);
+        }
+
+        function initialiser() {
+            const emploiDuTempsTable = document.getElementById('emploi-du-temps-table');
+            emploiDuTempsTable.innerHTML = "<table class='table'><thead><tr><th>Heure</th><th>Activité</th><th>Responsable</th><th>Lieu</th></tr></thead><tbody></tbody></table>";
+
+            emploiDuTemps.forEach(entry => {
+                const row = `<tr><td>${entry.heure}</td><td onclick="afficherMessage('${entry.activite}')">${entry.activite}</td><td>${entry.responsable}</td><td>${entry.lieu}</td></tr>`;
+                emploiDuTempsTable.querySelector('tbody').innerHTML += row;
+            });
+        }
+
+        function afficherMessage(activite) {
+            let message = "";
+            switch (activite) {
+                case "Planifier une visite":
+                    message = "<div class='alert alert-info'>Accueil du public, soyez courtois et efficace. 😊</div>";
+                    break;
+                case "Préparer une réunion":
+                    message = "<div class='alert alert-warning'>Préparez bien vos présentations et vos dossiers. ⚠️📊</div>";
+                    break;
+                case "Planifier une livraison":
+                    message = "<div class='alert alert-success'>Réception des marchandises, vérifiez la conformité. ✔️📦</div>";
+                    break;
+                case "Demander un rendez-vous":
+                    message = "<div class='alert alert-danger'>Soyez précis et ponctuel pour les consultations. ❌🕒</div>";
+                    break;
+                default:
+                    message = "<div class='alert alert-secondary'>Activité non reconnue ! 🤔</div>";
+                    break;
+            }
+            document.getElementById("horaire-message").innerHTML = message;
+        }
+
+        function afficherMenu() {
+            const menu = [
+                { heure: "Matin", plat: "Fruits 🍏, Yaourt 🥣, Céréales 🌾" },
+                { heure: "Midi", plat: "Salade 🥗, Poisson grillé 🍣, Riz 🍚" },
+                { heure: "Soir", plat: "Soupe 🍲, Poulet rôti 🍗, Pommes de terre 🥔" },
+            ];
+
+            const menuTable = document.getElementById("menu-table");
+            menuTable.innerHTML = "<table class='table'><thead><tr><th>Heure</th><th>Plat</th></tr></thead><tbody></tbody></table>";
+
+            menu.forEach(item => {
+                const row = `<tr><td>${item.heure}</td><td>${item.plat}</td></tr>`;
+                menuTable.querySelector('tbody').innerHTML += row;
+            });
+        }
+
+        function lancerJeuNombre() {
+            const nombreSecret = Math.floor(Math.random() * 100) + 1;
+            let essais = 0;
+            let message = "Devinez le nombre entre 1 et 100 ! 🤔";
+
+            while (essais < 5) {
+                const guess = parseInt(prompt(message));
+                essais++;
+                if (guess === nombreSecret) {
+                    document.getElementById("jeu-message").innerHTML = `<div class='alert alert-success'>Bravo ! Vous avez deviné le nombre en ${essais} essais ! 🎉</div>`;
+                    return;
+                } else if (guess < nombreSecret) {
+                    message = "Trop bas ! Essayez encore. 🔽";
+                } else {
+                    message = "Trop haut ! Essayez encore. 🔼";
+                }
+            }
+            document.getElementById("jeu-message").innerHTML = `<div class='alert alert-danger'>Désolé, vous n'avez pas trouvé le nombre. C'était ${nombreSecret}. 😢</div>`;
+        }
+
+        // Initialiser les tableaux
+        initialiser();
+        afficherMenu();
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
